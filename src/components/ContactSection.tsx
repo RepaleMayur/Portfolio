@@ -85,7 +85,7 @@ export const ContactSection: React.FC = () => {
     const envScene = new THREE.Scene();
     const envDome = new THREE.Mesh(
       new THREE.SphereGeometry(50, 32, 16),
-      new THREE.MeshBasicMaterial({ color: 0x3f3f46, side: THREE.BackSide })
+      new THREE.MeshBasicMaterial({ color: 0x111111, side: THREE.BackSide })
     );
     envScene.add(envDome);
 
@@ -103,15 +103,15 @@ export const ContactSection: React.FC = () => {
       return panel;
     };
 
-    addStudioPanel(32, 12, [-12, 22, 16], 4.2);
-    addStudioPanel(8, 30, [24, 0, 12], 2.2);
-    addStudioPanel(40, 14, [0, -20, 12], 1.4);
+    addStudioPanel(30, 10, [-10, 22, 16], 5.0);
+    addStudioPanel(6, 30, [24, 0, 10], 2.2);
+    addStudioPanel(40, 14, [0, -20, 10], 1.1);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envRT = pmrem.fromScene(envScene, 0.03);
     scene.environment = envRT.texture;
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
     keyLight.position.set(-1, 2, 3);
     scene.add(keyLight);
 
@@ -137,13 +137,13 @@ export const ContactSection: React.FC = () => {
     });
     tileGeo.translate(0, 0, -0.08);
 
-    // Bright Satin Ceramic Off-White Material (High contrast against #09090B dark background)
+    // Warm Stone Ceramic Material (#E8E2D6) matching Maison Lune palette
     const tileMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf4f4f6,
-      roughness: 0.22,
-      metalness: 0.08,
+      color: 0xe8e2d6,
+      roughness: 0.28,
+      metalness: 0.05,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.06,
+      clearcoatRoughness: 0.08,
       envMapIntensity: 1.3,
     });
 
@@ -160,25 +160,12 @@ export const ContactSection: React.FC = () => {
       if (!ctx) return;
       ctx.clearRect(0, 0, 512, 512);
 
-      // Subtle machined inner border ring
-      ctx.strokeStyle = 'rgba(9, 9, 11, 0.14)';
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.roundRect(42, 42, 428, 428, 96);
-      ctx.stroke();
-
-      // Bold "MR" developer monogram in obsidian
-      ctx.fillStyle = '#09090B';
+      // Clean bold "MR" monogram in #111111
+      ctx.fillStyle = '#111111';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.font = '900 185px Kanit, system-ui, sans-serif';
-      ctx.fillText('MR', 256, 254);
-
-      // Signature magenta-purple status dot
-      ctx.fillStyle = '#B600A8';
-      ctx.beginPath();
-      ctx.arc(396, 126, 15, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.font = '900 215px Kanit, system-ui, sans-serif';
+      ctx.fillText('MR', 256, 264);
 
       faceTex.needsUpdate = true;
     };
@@ -187,24 +174,24 @@ export const ContactSection: React.FC = () => {
     const faceMat = new THREE.MeshPhysicalMaterial({
       map: faceTex,
       transparent: true,
-      roughness: 0.28,
+      roughness: 0.35,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
+      clearcoatRoughness: 0.1,
       emissive: new THREE.Color(0xffffff),
       emissiveMap: faceTex,
-      emissiveIntensity: 0.12,
+      emissiveIntensity: 0.2,
     });
 
     const facePlaneGeo = new THREE.PlaneGeometry(0.86, 0.86);
     const faceMesh = new THREE.Mesh(facePlaneGeo, faceMat);
     faceMesh.position.z = 0.155;
 
-    // Top Brushed Titanium Suspension Ring
+    // Top Suspension Ring (warm muted stone)
     const ringGeo = new THREE.TorusGeometry(0.07, 0.022, 12, 32);
     const ringMat = new THREE.MeshStandardMaterial({
-      color: 0xd4d4d8,
-      roughness: 0.24,
-      metalness: 0.85,
+      color: 0xb0a99d,
+      roughness: 0.3,
+      metalness: 0.6,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
     ringMesh.position.set(0, 0.6, 0);
@@ -233,8 +220,8 @@ export const ContactSection: React.FC = () => {
 
     const getTileSize = () => {
       return Math.min(
-        isMobile ? Math.min(0.18 * width, 72) : Math.min(Math.max(0.072 * width, 80), 116),
-        0.15 * height
+        isMobile ? Math.min(0.22 * width, 88) : Math.min(Math.max(0.088 * width, 96), 146),
+        0.16 * height
       );
     };
 
@@ -561,19 +548,19 @@ export const ContactSection: React.FC = () => {
       id="contact"
       className="bg-[#09090B] text-[#D7E2EA] relative z-10 pb-16 section-deferred"
     >
-      {/* Interactive Hanging Pendulum CTA Stage (Replaces static CTA block) */}
+      {/* Interactive Hanging Pendulum CTA Stage (Full-Screen #111111 + Warm Stone #E8E2D6) */}
       <div
         ref={stageRef}
         aria-label="Interactive Contact CTA with 3D Pendulum"
-        className="relative w-full h-[66svh] min-h-[420px] max-h-[640px] bg-[#09090B] overflow-hidden select-none border-b border-white/10"
+        className="relative w-full h-[100svh] min-h-[620px] bg-[#111111] overflow-hidden select-none border-b border-white/10"
         style={{ '--pd-shrink': '1' } as React.CSSProperties}
       >
-        {/* Subtle Overhead Spotlight */}
+        {/* Subtle Overhead Vignette Studio Glow */}
         <div
           className="absolute inset-0 pointer-events-none z-[1]"
           style={{
             background:
-              'radial-gradient(90% 65% at 50% 15%, rgba(182, 0, 168, 0.08) 0%, rgba(9, 9, 11, 0) 65%)',
+              'radial-gradient(120% 80% at 50% 40%, rgba(255, 255, 255, 0.06) 0%, rgba(17, 17, 17, 0) 55%, rgba(0, 0, 0, 0.35) 100%)',
           }}
         />
 
@@ -581,12 +568,12 @@ export const ContactSection: React.FC = () => {
         <div className="absolute inset-0 z-[2] pointer-events-none">
           <p
             ref={questionWrapperRef}
-            className="absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-white/30 will-change-[clip-path]"
+            className="absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-[#5A5A5A] will-change-[clip-path]"
             style={{
-              fontSize: 'calc(clamp(38px, 8.2vw, 132px) * var(--pd-shrink, 1))',
+              fontSize: 'calc(clamp(48px, 10vw, 168px) * var(--pd-shrink, 1))',
             }}
           >
-            <span ref={questionTextRef} className="block max-w-[12ch]">
+            <span ref={questionTextRef} className="block max-w-[11ch]">
               {QUESTIONS[0]}
             </span>
           </p>
@@ -595,11 +582,11 @@ export const ContactSection: React.FC = () => {
             ref={answerWrapperRef}
             className="pd-a absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-[#B600A8] will-change-[clip-path]"
             style={{
-              fontSize: 'calc(clamp(38px, 8.2vw, 132px) * var(--pd-shrink, 1))',
+              fontSize: 'calc(clamp(48px, 10vw, 168px) * var(--pd-shrink, 1))',
             }}
           >
-            <span ref={answerTextRef} className="block max-w-[10ch] text-white">
-              LET&apos;S <span className="text-[#B600A8]">TALK ↗</span>
+            <span ref={answerTextRef} className="block max-w-[10ch] text-[#B600A8]">
+              LET&apos;S TALK ↗
             </span>
           </p>
         </div>
@@ -611,14 +598,14 @@ export const ContactSection: React.FC = () => {
           className="absolute inset-x-[8%] top-[18%] bottom-[26%] z-[3] cursor-pointer"
         />
 
-        {/* Ambient Glow Shadow Under Tile */}
+        {/* Ambient Shadow Under Tile */}
         <div
           ref={shadowRef}
           aria-hidden="true"
           className="absolute top-0 left-0 w-px h-px rounded-[30%] pointer-events-none z-[2] will-change-transform"
           style={{
-            background: 'rgba(182, 0, 168, 0.28)',
-            filter: 'blur(24px)',
+            background: 'rgba(0, 0, 0, 0.5)',
+            filter: 'blur(22px)',
           }}
         />
 
@@ -630,11 +617,11 @@ export const ContactSection: React.FC = () => {
         >
           <line
             ref={cordLineRef}
-            stroke="#A1A1AA"
-            strokeWidth="2.2"
+            stroke="#B8B2A6"
+            strokeWidth="2.4"
             strokeLinecap="round"
           />
-          <circle ref={cordDotRef} r="3.2" fill="#E4E4E7" />
+          <circle ref={cordDotRef} r="3.4" fill="#B8B2A6" />
         </svg>
 
         {/* Three.js WebGL Canvas for the Hanging 3D Tile */}
