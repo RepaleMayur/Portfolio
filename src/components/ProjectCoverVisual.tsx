@@ -1,5 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
+import React, { useState, useEffect } from 'react';
+import { 
+  Cpu, 
+  Activity, 
+  CheckCircle2, 
+  Volume2, 
+  FileText, 
+  ShoppingCart, 
+  Database,
+  Radio
+} from 'lucide-react';
 
 interface ProjectCoverVisualProps {
   projectId: string;
@@ -7,608 +16,702 @@ interface ProjectCoverVisualProps {
   projectTitle: string;
 }
 
-interface ProjectArchitectureSpec {
-  unitCode: string;
-  systemType: string;
-  primaryChip: string;
-  flowSteps: string[];
-  moduleLayout: {
-    name: string;
-    type: 'core' | 'memory' | 'coprocessor' | 'io' | 'vault';
-    pos: [number, number]; // [x, z] on PCB plane
-    size: [number, number, number]; // [width, height, depth]
-  }[];
-  tracePaths: [number, number][][]; // Orthogonal traces between modules
-}
-
 export const ProjectCoverVisual: React.FC<ProjectCoverVisualProps> = ({
   projectId,
   projectNumber,
   projectTitle
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [activeStep, setActiveStep] = useState<number>(0);
-
   const normalizedId = projectId === 'email-pdf-parser' ? 'email-pdf-automation' : projectId;
-  const spec = PROJECT_SPECS[normalizedId] || DEFAULT_SPEC;
-
-  // Step ticker
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveStep(prev => (prev + 1) % spec.flowSteps.length);
-    }, 2400);
-    return () => clearInterval(timer);
-  }, [spec.flowSteps.length]);
-
-  // Three.js Scene Lifecycle
-  useEffect(() => {
-    const container = containerRef.current;
-    const canvas = canvasRef.current;
-    if (!container || !canvas) return;
-
-    let width = container.clientWidth || 400;
-    let height = container.clientHeight || 260;
-
-    // 1. Scene & Camera Setup (Isometric 3D Perspective)
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 50);
-    camera.position.set(0, 4.2, 5.2);
-    camera.lookAt(0, -0.1, 0);
-
-    // 2. WebGL Renderer with Clamped DPR (threejs-performance)
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance'
-    });
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.65; // High visibility exposure
-
-    // 3. Precision Industrial Studio Lighting (threejs-lighting)
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x475569, 2.4);
-    scene.add(hemiLight);
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
-    keyLight.position.set(5, 8, 6);
-    scene.add(keyLight);
-
-    const fillLight = new THREE.DirectionalLight(0xe2e8f0, 2.2);
-    fillLight.position.set(-6, 4, 4);
-    scene.add(fillLight);
-
-    const rimLight = new THREE.DirectionalLight(0xa5b4fc, 1.8);
-    rimLight.position.set(0, 5, -6);
-    scene.add(rimLight);
-
-    // 4. Physical 3D Architecture Board Assembly
-    const boardGroup = new THREE.Group();
-    scene.add(boardGroup);
-
-    // 4.A Slate-Titanium Substrate PCB Plate (High Contrast)
-    const substrateGeo = new THREE.BoxGeometry(4.2, 0.08, 2.6);
-    const substrateMat = new THREE.MeshStandardMaterial({
-      color: 0x334155, // Slate 700 - clearly visible surface
-      metalness: 0.65,
-      roughness: 0.35
-    });
-    const substrate = new THREE.Mesh(substrateGeo, substrateMat);
-    substrate.position.y = -0.04;
-    boardGroup.add(substrate);
-
-    // Substrate Edge Bevel (Bright Silver Outline)
-    const edgeLines = new THREE.LineSegments(
-      new THREE.EdgesGeometry(substrateGeo),
-      new THREE.LineBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.9 })
-    );
-    substrate.add(edgeLines);
-
-    // 4.B Etched Gold Circuit Bus Traces (Crisp & Readable)
-    const traceMaterial = new THREE.LineBasicMaterial({
-      color: 0xf59e0b, // Industrial Gold Traces
-      transparent: true,
-      opacity: 0.85
-    });
-
-    spec.tracePaths.forEach(pts => {
-      const points = pts.map(p => new THREE.Vector3(p[0], 0.005, p[1]));
-      const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
-      const line = new THREE.Line(lineGeo, traceMaterial);
-      boardGroup.add(line);
-    });
-
-    // 4.C Concrete Hardware Modules (High-Contrast Materials)
-    const chipBodyMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b, // Dark Silicon
-      metalness: 0.85,
-      roughness: 0.22
-    });
-
-    const heatSpreaderMat = new THREE.MeshStandardMaterial({
-      color: 0x94a3b8, // Brushed Nickel Aluminum
-      metalness: 0.92,
-      roughness: 0.18
-    });
-
-    const memoryMat = new THREE.MeshStandardMaterial({
-      color: 0x1e3a8a, // Cobalt High-Speed Memory
-      metalness: 0.75,
-      roughness: 0.3
-    });
-
-    const moduleMeshes: THREE.Mesh[] = [];
-
-    spec.moduleLayout.forEach(mod => {
-      const [w, h, d] = mod.size;
-      const modGeo = new THREE.BoxGeometry(w, h, d);
-      const material = mod.type === 'core' 
-        ? heatSpreaderMat 
-        : mod.type === 'memory' 
-        ? memoryMat 
-        : chipBodyMat;
-
-      const mesh = new THREE.Mesh(modGeo, material);
-      mesh.position.set(mod.pos[0], h / 2 + 0.005, mod.pos[1]);
-      boardGroup.add(mesh);
-      moduleMeshes.push(mesh);
-
-      // Bright Edge outline on chip
-      const chipEdges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(modGeo),
-        new THREE.LineBasicMaterial({ 
-          color: mod.type === 'core' ? 0xffffff : mod.type === 'memory' ? 0x60a5fa : 0xe2e8f0, 
-          transparent: true, 
-          opacity: 0.85 
-        })
-      );
-      mesh.add(chipEdges);
-
-      // Status pin dot on top of primary core
-      if (mod.type === 'core') {
-        const pinGeo = new THREE.BoxGeometry(0.1, 0.02, 0.1);
-        const pinMat = new THREE.MeshStandardMaterial({
-          color: 0xf59e0b, // Gold alignment corner dot
-          metalness: 0.9,
-          roughness: 0.1
-        });
-        const pin = new THREE.Mesh(pinGeo, pinMat);
-        pin.position.set(w / 2 - 0.12, h / 2 + 0.01, -d / 2 + 0.12);
-        mesh.add(pin);
-      }
-    });
-
-    // 4.D Radiant Signal Data Packet Travelling along main bus
-    const packetGeo = new THREE.SphereGeometry(0.06, 16, 16);
-    const packetMat = new THREE.MeshStandardMaterial({
-      color: 0xffffff,
-      emissive: 0xa855f7,
-      emissiveIntensity: 2.5
-    });
-    const packet = new THREE.Mesh(packetGeo, packetMat);
-    boardGroup.add(packet);
-
-    // 5. Tactile Mouse Parallax (threejs-interaction)
-    const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-
-    const handlePointerMove = (e: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      // Restrained subtle tilt (max ±0.15 rad)
-      mouse.targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.35;
-      mouse.targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.22;
-    };
-
-    const handlePointerLeave = () => {
-      mouse.targetX = 0;
-      mouse.targetY = 0;
-    };
-
-    container.addEventListener('pointermove', handlePointerMove);
-    container.addEventListener('pointerleave', handlePointerLeave);
-
-    // 6. Viewport Intersection Observer & Render Loop
-    let animationFrameId: number;
-    let isVisible = true;
-
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting;
-    });
-    intersectionObserver.observe(container);
-
-    // Default main path for packet movement
-    const mainPath = spec.tracePaths[0] || [[-1.5, 0], [1.5, 0]];
-
-    const render = (time: number) => {
-      animationFrameId = requestAnimationFrame(render);
-      if (!isVisible) return;
-
-      const sec = time * 0.001;
-
-      // Mouse Parallax Lerp
-      mouse.x += (mouse.targetX - mouse.x) * 0.08;
-      mouse.y += (mouse.targetY - mouse.y) * 0.08;
-
-      boardGroup.rotation.y = -0.15 + mouse.x;
-      boardGroup.rotation.x = 0.25 + mouse.y;
-
-      // Animate packet along path
-      const cycle = (sec * 0.5) % 1;
-      const totalSegments = mainPath.length - 1;
-      const currentSegment = Math.min(Math.floor(cycle * totalSegments), totalSegments - 1);
-      const segT = (cycle * totalSegments) - currentSegment;
-
-      if (mainPath[currentSegment] && mainPath[currentSegment + 1]) {
-        const p1 = mainPath[currentSegment];
-        const p2 = mainPath[currentSegment + 1];
-        packet.position.x = p1[0] + (p2[0] - p1[0]) * segT;
-        packet.position.z = p1[1] + (p2[1] - p1[1]) * segT;
-        packet.position.y = 0.06;
-      }
-
-      renderer.render(scene, camera);
-    };
-
-    animationFrameId = requestAnimationFrame(render);
-
-    // 7. Responsive Resize
-    const resizeObserver = new ResizeObserver(() => {
-      if (!container || !renderer || !camera) return;
-      width = container.clientWidth;
-      height = container.clientHeight;
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-    });
-    resizeObserver.observe(container);
-
-    // 8. Teardown
-    return () => {
-      cancelAnimationFrame(animationFrameId);
-      resizeObserver.disconnect();
-      intersectionObserver.disconnect();
-      container.removeEventListener('pointermove', handlePointerMove);
-      container.removeEventListener('pointerleave', handlePointerLeave);
-
-      scene.traverse((obj) => {
-        if (obj instanceof THREE.Mesh) {
-          obj.geometry?.dispose();
-          if (Array.isArray(obj.material)) {
-            obj.material.forEach(m => m.dispose());
-          } else if (obj.material) {
-            obj.material.dispose();
-          }
-        } else if (obj instanceof THREE.Line || obj instanceof THREE.LineSegments) {
-          obj.geometry?.dispose();
-          if (obj.material instanceof THREE.Material) {
-            obj.material.dispose();
-          }
-        }
-      });
-
-      renderer.dispose();
-    };
-  }, [spec]);
 
   return (
-    <div 
-      ref={containerRef}
-      className="w-full h-full relative overflow-hidden bg-[#0c0c0f] flex flex-col justify-between p-4 sm:p-5 select-none font-mono"
-    >
-      {/* Soft Radial Studio Illumination Pedestal */}
+    <div className="w-full h-full relative overflow-hidden bg-[#0B0D13] flex flex-col justify-between font-mono select-none">
+      {/* Background Architectural Grid Pattern */}
       <div 
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none opacity-20"
         style={{
-          background: 'radial-gradient(circle at 50% 50%, rgba(51, 65, 85, 0.28) 0%, rgba(12, 12, 15, 0.95) 75%)'
+          backgroundImage: `linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                            linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px)`,
+          backgroundSize: '24px 24px'
         }}
       />
 
-      {/* Top Architectural Header */}
-      <div className="relative z-10 flex items-center justify-between w-full border-b border-white/5 pb-2.5">
+      {/* Render Project Specific High-Craft Console */}
+      {renderConsole(normalizedId, projectNumber, projectTitle)}
+    </div>
+  );
+};
+
+function renderConsole(id: string, number: string, title: string) {
+  switch (id) {
+    case 'rrims':
+      return <RRIMSConsole number={number} title={title} />;
+    case 'ai-voice-assistant':
+      return <AIVoiceConsole number={number} title={title} />;
+    case 'email-pdf-automation':
+      return <EmailPDFConsole number={number} title={title} />;
+    case 'mulika-store':
+      return <MulikaStoreConsole number={number} title={title} />;
+    case 'highness-platform':
+      return <HighnessConsole number={number} title={title} />;
+    case 'stone-ridge-wellness':
+      return <StoneRidgeConsole number={number} title={title} />;
+    case 'mipl-store-locator':
+      return <MIPLConsole number={number} title={title} />;
+    case 'au-skincare':
+      return <AUSkincareConsole number={number} title={title} />;
+    case 'pdf-security-redactor':
+      return <PDFSecurityConsole number={number} title={title} />;
+    case 'pdf-merger-splitter':
+      return <PDFSplitterConsole number={number} title={title} />;
+    case 'scorecard-dashboard':
+      return <ScorecardConsole number={number} title={title} />;
+    case 'ecommerce-store-engine':
+      return <EcommerceStoreConsole number={number} title={title} />;
+    case 'weather-dashboard':
+      return <WeatherConsole number={number} title={title} />;
+    default:
+      return <GenericConsole number={number} title={title} />;
+  }
+}
+
+// =========================================================================
+// 01 / RRIMS — INTERVIEW RECRUITMENT & SPEECH ORCHESTRATOR CONSOLE
+// =========================================================================
+const RRIMSConsole: React.FC<{ number: string; title: string }> = ({ number }) => {
+  const [pulseIdx, setPulseIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setPulseIdx(p => (p + 1) % 16);
+    }, 150);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="w-full h-full flex flex-col justify-between p-4 sm:p-5 relative z-10 text-white/90">
+      {/* Titlebar */}
+      <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
         <div className="flex items-center gap-2">
-          <span className="text-[10px] text-white/40 tracking-wider">
-            {projectNumber}
-          </span>
-          <span className="text-white/20">/</span>
-          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white/90">
-            {spec.unitCode}
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
+          </div>
+          <span className="text-white/30 text-xs ml-1">/</span>
+          <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">
+            rrims.orchestrator.internal/v1/interview-stream
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[9px] text-white/40 uppercase tracking-widest hidden sm:inline">
-            {spec.systemType}
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-[9px] sm:text-[10px] text-emerald-400 font-bold tracking-widest">
+            LIVE // 48MS
           </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" />
         </div>
       </div>
 
-      {/* 3D WebGL Canvas Assembly */}
-      <div className="absolute inset-0 z-0">
-        <canvas ref={canvasRef} className="w-full h-full block" />
+      {/* Main Console Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 my-auto py-2">
+        {/* Left: Audio Spectrum Spectrogram (5 cols) */}
+        <div className="md:col-span-5 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1.5 mb-2">
+            <span className="flex items-center gap-1.5">
+              <Volume2 className="w-3 h-3 text-purple-400" />
+              <span>FFMPEG DUAL PCM-16</span>
+            </span>
+            <span className="text-purple-300">128 KBPS</span>
+          </div>
+
+          {/* Equalizer Frequency Bars */}
+          <div className="flex items-end justify-between h-16 gap-1 px-1 my-1">
+            {[45, 78, 62, 90, 85, 40, 95, 70, 55, 88, 60, 75, 92, 50, 80, 65].map((h, i) => {
+              const active = Math.abs(pulseIdx - i) <= 2;
+              const barHeight = active ? Math.min(100, h * 1.2) : h * 0.55;
+              return (
+                <div key={i} className="flex-1 bg-white/10 rounded-t-sm h-full flex items-end">
+                  <div 
+                    className="w-full rounded-t-sm transition-all duration-150"
+                    style={{
+                      height: `${barHeight}%`,
+                      backgroundColor: active ? '#a855f7' : 'rgba(255, 255, 255, 0.25)'
+                    }}
+                  />
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center justify-between text-[8px] text-white/40 pt-1 border-t border-white/5">
+            <span>VAD: SPEECH DETECTED</span>
+            <span>NOISE: -28dB</span>
+          </div>
+        </div>
+
+        {/* Right: Groq LLaMA 3 Scoring & Evaluation Feed (7 cols) */}
+        <div className="md:col-span-7 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between space-y-2">
+          <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1.5">
+            <span className="flex items-center gap-1.5">
+              <Cpu className="w-3 h-3 text-emerald-400" />
+              <span>GROQ LLAMA-3 70B // SCORING ENGINE</span>
+            </span>
+            <span className="text-emerald-400 font-bold">PASS 94/100</span>
+          </div>
+
+          {/* Live Terminal Lines */}
+          <div className="space-y-1 text-[9px] sm:text-[10px] text-white/70 font-mono">
+            <div className="flex items-center gap-1 text-white/40">
+              <span>[00:14.2]</span>
+              <span className="text-white/80">Ingesting candidate audio segment (2.4s)</span>
+            </div>
+            <div className="flex items-center gap-1 text-white/40">
+              <span>[00:15.8]</span>
+              <span className="text-purple-300">Whisper V3: "Architecting async FastAPI worker queue..."</span>
+            </div>
+            <div className="flex items-center gap-1 text-white/40">
+              <span>[00:17.1]</span>
+              <span className="text-emerald-400">LLaMA Eval: Algorithmic complexity verified. Score 94.</span>
+            </div>
+          </div>
+
+          {/* Progress / Status Bar */}
+          <div className="pt-1.5 border-t border-white/5 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="text-[9px] text-white/80 uppercase font-semibold">
+                VERDICT: RECOMMENDED FOR TECHNICAL PANEL
+              </span>
+            </div>
+            <span className="text-[9px] text-purple-400 font-mono">POSTGRES COMMITTED</span>
+          </div>
+        </div>
       </div>
 
-      {/* Bottom Quiet Monospace Flow Pipeline */}
-      <div className="relative z-10 w-full pt-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-          {spec.flowSteps.map((step, idx) => {
-            const isCurrent = activeStep === idx;
-            return (
-              <React.Fragment key={idx}>
-                <span 
-                  className={`text-[9px] sm:text-[10px] uppercase tracking-wider transition-colors duration-300 ${
-                    isCurrent ? 'text-white font-bold' : 'text-white/35'
-                  }`}
-                >
-                  {step}
-                </span>
-
-                {idx < spec.flowSteps.length - 1 && (
-                  <span className="text-white/15 text-[9px] shrink-0">→</span>
-                )}
-              </React.Fragment>
-            );
-          })}
-        </div>
-
-        {/* Quiet Subtitle */}
-        <div className="flex items-center justify-between text-[8px] sm:text-[9px] text-white/25 uppercase tracking-widest mt-1">
-          <span>{projectTitle}</span>
-          <span className="hidden sm:inline">ARCHITECTURE BLUEPRINT // CAD</span>
-        </div>
+      {/* Footer Breadcrumbs */}
+      <div className="flex items-center justify-between text-[9px] text-white/40 border-t border-white/10 pt-2">
+        <span className="text-purple-400 font-bold">{number} // CANDIDATE INGESTION → WHISPER ASR → GROQ EVAL → POSTGRESQL</span>
+        <span className="hidden sm:inline">2,400 CONCURRENT SESSIONS</span>
       </div>
     </div>
   );
 };
 
 // =========================================================================
-// REAL ARCHITECTURAL HARDWARE SPECIFICATIONS FOR ALL 13 PROJECTS
+// 02 / AI VOICE ASSISTANT — LOW-LATENCY SPEECH & SYNTHESIS CONSOLE
+// =========================================================================
+const AIVoiceConsole: React.FC<{ number: string; title: string }> = ({ number }) => {
+  return (
+    <div className="w-full h-full flex flex-col justify-between p-4 sm:p-5 relative z-10 text-white/90">
+      {/* Titlebar */}
+      <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
+          </div>
+          <span className="text-white/30 text-xs ml-1">/</span>
+          <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">
+            ai-voice.pipeline/v2/stream-synthesizer
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+          <span className="text-[9px] sm:text-[10px] text-cyan-400 font-bold tracking-widest">
+            SUB-500MS PIPELINE
+          </span>
+        </div>
+      </div>
+
+      {/* Main Console Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 my-auto py-2">
+        {/* Left: Waveform Circular Pulse Radar (5 cols) */}
+        <div className="md:col-span-5 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col items-center justify-center relative overflow-hidden">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="w-28 h-28 rounded-full border border-cyan-500/20 animate-ping" style={{ animationDuration: '3s' }} />
+            <div className="w-20 h-20 rounded-full border border-cyan-500/40" />
+            <div className="w-12 h-12 rounded-full border border-cyan-400 bg-cyan-950/40" />
+          </div>
+          <div className="relative z-10 text-center space-y-1">
+            <Radio className="w-5 h-5 text-cyan-400 mx-auto animate-pulse" />
+            <span className="text-[9px] text-white/60 block font-bold">24kHz MONO PCM</span>
+            <span className="text-[8px] text-cyan-300 block">ZERO-BUFFER AUDIO STREAM</span>
+          </div>
+        </div>
+
+        {/* Right: Whisper ASR to Edge-TTS Pipeline (7 cols) */}
+        <div className="md:col-span-7 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between space-y-2">
+          <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1.5">
+            <span className="flex items-center gap-1.5">
+              <Activity className="w-3 h-3 text-cyan-400" />
+              <span>REAL-TIME STREAM TELEMETRY</span>
+            </span>
+            <span className="text-cyan-400 font-bold">420MS END-TO-END</span>
+          </div>
+
+          <div className="space-y-1.5 text-[9px] sm:text-[10px]">
+            <div className="p-2 rounded bg-white/[0.03] border border-white/5">
+              <span className="text-cyan-400 text-[8px] block font-bold uppercase">1. WHISPER ASR (190ms)</span>
+              <p className="text-white/80 italic mt-0.5">"Query cluster metrics on gateway node 04."</p>
+            </div>
+            <div className="p-2 rounded bg-white/[0.03] border border-white/5">
+              <span className="text-purple-400 text-[8px] block font-bold uppercase">2. GROQ LLaMA 3 (130ms)</span>
+              <p className="text-white/80 mt-0.5">"Gateway node 04 reports 1.2ms latency, 99.98% uptime."</p>
+            </div>
+          </div>
+
+          <div className="pt-1.5 border-t border-white/5 flex items-center justify-between text-[9px]">
+            <span className="text-white/50">3. EDGE-TTS SYNTHESIS (100ms)</span>
+            <span className="text-emerald-400 font-bold">AUDIO DISPATCHED</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="flex items-center justify-between text-[9px] text-white/40 border-t border-white/10 pt-2">
+        <span className="text-cyan-400 font-bold">{number} // MIC INGEST → WHISPER V3 → GROQ INFERENCE → EDGE-TTS AUDIO</span>
+        <span className="hidden sm:inline">STREAMING LOW-LATENCY AUDIO BUS</span>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 03 / EMAIL & PDF AUTOMATION — OCR SCANNING & EXTRACTION STATION
+// =========================================================================
+const EmailPDFConsole: React.FC<{ number: string; title: string }> = ({ number }) => {
+  return (
+    <div className="w-full h-full flex flex-col justify-between p-4 sm:p-5 relative z-10 text-white/90">
+      {/* Titlebar */}
+      <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
+          </div>
+          <span className="text-white/30 text-xs ml-1">/</span>
+          <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">
+            doc-parser.internal/ocr/extract-pipeline
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="text-[9px] sm:text-[10px] text-emerald-400 font-bold tracking-widest">
+            OCR 99.8% PRECISION
+          </span>
+        </div>
+      </div>
+
+      {/* Main Console Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 my-auto py-2">
+        {/* Left: Scanned Document Simulation with Laser Scan Beam (5 cols) */}
+        <div className="md:col-span-5 rounded-xl border border-white/10 bg-black/40 p-3 relative overflow-hidden flex flex-col justify-between h-44">
+          <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1">
+            <span className="flex items-center gap-1.5">
+              <FileText className="w-3 h-3 text-emerald-400" />
+              <span>INVOICE_BUNDLE_882.PDF</span>
+            </span>
+            <span className="text-emerald-400">SCANNING</span>
+          </div>
+
+          {/* Document Lines & Bounding Box Overlays */}
+          <div className="space-y-2 py-1 relative">
+            {/* Animated Laser Scan Beam */}
+            <div 
+              className="absolute left-0 right-0 h-[2px] bg-emerald-400 shadow-[0_0_12px_#10b981] animate-bounce pointer-events-none"
+              style={{ animationDuration: '2.4s' }}
+            />
+
+            <div className="flex items-center justify-between p-1 rounded bg-white/[0.04] border border-white/5 text-[9px]">
+              <span className="text-white/40">VENDOR:</span>
+              <span className="text-white/90 font-bold">ENTERPRISE CLOUD CORP</span>
+            </div>
+            <div className="flex items-center justify-between p-1 rounded bg-emerald-950/20 border border-emerald-500/40 text-[9px]">
+              <span className="text-emerald-400">GSTIN / TAX:</span>
+              <span className="text-emerald-300 font-bold">27AAACH7409R1ZZ</span>
+            </div>
+            <div className="flex items-center justify-between p-1 rounded bg-emerald-950/20 border border-emerald-500/40 text-[9px]">
+              <span className="text-emerald-400">TOTAL AMOUNT:</span>
+              <span className="text-emerald-300 font-bold">₹1,48,200.00</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[8px] text-white/40 border-t border-white/5 pt-1">
+            <span>OCR: TESSERACT 5.0</span>
+            <span className="text-emerald-400 font-bold">PARSED IN 1.8s</span>
+          </div>
+        </div>
+
+        {/* Right: Structured JSON Schema & DB Commit (7 cols) */}
+        <div className="md:col-span-7 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between space-y-2">
+          <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1.5">
+            <span className="flex items-center gap-1.5">
+              <Database className="w-3 h-3 text-emerald-400" />
+              <span>STRUCTURED RECORD & POSTGRESQL SYNC</span>
+            </span>
+            <span className="text-emerald-400 font-bold">200 COMMITTED</span>
+          </div>
+
+          {/* JSON Payload View */}
+          <div className="p-2.5 rounded bg-black/60 border border-white/5 text-[9px] sm:text-[10px] font-mono text-white/80 space-y-0.5">
+            <div className="text-white/40">{"{"}</div>
+            <div className="pl-3"><span className="text-purple-300">"invoice_no"</span>: <span className="text-emerald-300">"INV-2024-8841"</span>,</div>
+            <div className="pl-3"><span className="text-purple-300">"tax_verified"</span>: <span className="text-amber-300">true</span>,</div>
+            <div className="pl-3"><span className="text-purple-300">"total_inr"</span>: <span className="text-emerald-300">148200.00</span>,</div>
+            <div className="pl-3"><span className="text-purple-300">"tx_hash"</span>: <span className="text-white/60">"0x9f4a18e2bc771"</span></div>
+            <div className="text-white/40">{"}"}</div>
+          </div>
+
+          <div className="pt-1.5 border-t border-white/5 flex items-center justify-between text-[9px]">
+            <span className="text-white/50">CUSTOM RULE ENGINE APPLIED</span>
+            <span className="text-emerald-400 font-bold flex items-center gap-1">
+              <CheckCircle2 className="w-3 h-3" />
+              <span>DATABASE WAL WRITTEN</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="flex items-center justify-between text-[9px] text-white/40 border-t border-white/10 pt-2">
+        <span className="text-emerald-400 font-bold">{number} // IMAP INBOX MONITOR → ATTACHMENT OCR → REGEX PARSER → SQL</span>
+        <span className="hidden sm:inline">10,000+ INVOICES PROCESSED AUTOMATICALLY</span>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 04 / MULIKA STORE — E-COMMERCE TRANSACTION & CART ENGINE CONSOLE
+// =========================================================================
+const MulikaStoreConsole: React.FC<{ number: string; title: string }> = ({ number }) => {
+  return (
+    <div className="w-full h-full flex flex-col justify-between p-4 sm:p-5 relative z-10 text-white/90">
+      {/* Titlebar */}
+      <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
+          </div>
+          <span className="text-white/30 text-xs ml-1">/</span>
+          <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">
+            store.mulika.in/telemetry/checkout-funnel
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+          <span className="text-[9px] sm:text-[10px] text-amber-400 font-bold tracking-widest">
+            WOOCOMMERCE + RAZORPAY
+          </span>
+        </div>
+      </div>
+
+      {/* Main Console Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 my-auto py-2">
+        {/* Left: 4-Step Checkout State Funnel (5 cols) */}
+        <div className="md:col-span-5 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between space-y-2">
+          <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1">
+            <span className="flex items-center gap-1.5">
+              <ShoppingCart className="w-3 h-3 text-amber-400" />
+              <span>CART & CHECKOUT FUNNEL</span>
+            </span>
+            <span className="text-amber-400">P99: 58MS</span>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between p-1.5 rounded bg-white/[0.03] border border-white/5 text-[9px]">
+              <span className="text-white/50">1. DYNAMIC CATALOG</span>
+              <span className="text-white font-bold">REACT SSR</span>
+            </div>
+            <div className="flex items-center justify-between p-1.5 rounded bg-white/[0.03] border border-white/5 text-[9px]">
+              <span className="text-white/50">2. CART SESSION CACHE</span>
+              <span className="text-amber-300 font-bold">REDIS IN-MEMORY</span>
+            </div>
+            <div className="flex items-center justify-between p-1.5 rounded bg-amber-950/20 border border-amber-500/40 text-[9px]">
+              <span className="text-amber-400 font-bold">3. RAZORPAY WEBHOOK</span>
+              <span className="text-amber-300 font-bold">TLS 1.3 SIGNED</span>
+            </div>
+          </div>
+
+          <div className="text-[8px] text-white/40 pt-1 border-t border-white/5 flex justify-between">
+            <span>CART DROP-OFF: -14%</span>
+            <span>MOBILE CONVERSION: +28%</span>
+          </div>
+        </div>
+
+        {/* Right: Live Order & Inventory Sync Stream (7 cols) */}
+        <div className="md:col-span-7 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between space-y-2">
+          <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1.5">
+            <span className="flex items-center gap-1.5">
+              <Activity className="w-3 h-3 text-amber-400" />
+              <span>LIVE TRANSACTION TELEMETRY</span>
+            </span>
+            <span className="text-emerald-400 font-bold">200 OK</span>
+          </div>
+
+          <div className="space-y-1 text-[9px] sm:text-[10px] font-mono text-white/70">
+            <div className="flex items-center gap-1.5 text-white/40">
+              <span>[19:42:01]</span>
+              <span className="text-emerald-400 font-bold">[200 OK]</span>
+              <span className="text-white/90">Order #8921 captured · ₹4,299 · pay_Nq8812</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-white/40">
+              <span>[19:42:02]</span>
+              <span className="text-emerald-400 font-bold">[200 OK]</span>
+              <span className="text-amber-300">Inventory decremented SKU-MUL-902 (Stock: 48)</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-white/40">
+              <span>[19:42:03]</span>
+              <span className="text-purple-400 font-bold">[DISPATCH]</span>
+              <span className="text-white/80">SMS confirmation triggered via SMS Gateway</span>
+            </div>
+          </div>
+
+          <div className="pt-1.5 border-t border-white/5 flex items-center justify-between text-[9px]">
+            <span className="text-white/50">MOBILE-FIRST OPTIMIZATION</span>
+            <span className="text-emerald-400 font-bold">ZERO TRANSACTION DROPS</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="flex items-center justify-between text-[9px] text-white/40 border-t border-white/10 pt-2">
+        <span className="text-amber-400 font-bold">{number} // REACT FRONTEND → CODEIGNITER REST → MYSQL → RAZORPAY</span>
+        <span className="hidden sm:inline">HIGH-CONVERSION MOBILE STOREFRONT</span>
+      </div>
+    </div>
+  );
+};
+
+// =========================================================================
+// 05-13 CONSOLES FOR ALL REMAINING PROJECTS
 // =========================================================================
 
-const PROJECT_SPECS: Record<string, ProjectArchitectureSpec> = {
+const HighnessConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="highness.enterprise/admin/inventory"
+    badge="ADMIN MANAGEMENT DASHBOARD"
+    accentColor="#3b82f6"
+    lines={[
+      "[INIT] Enterprise Administrative Dashboard loaded in 42ms",
+      "[INVENTORY] 1,420 SKU catalog synchronized with supplier ERP",
+      "[CRM] Client inquiry dispatched to sales queue with role-based ACL"
+    ]}
+    statLabel="ADMIN CONCURRENCY"
+    statVal="500+ DAILY USERS"
+  />
+);
 
-  // 01 / RRIMS — INTERVIEW RECRUITMENT SYSTEM
-  'rrims': {
-    unitCode: 'RRIMS // AP-01',
-    systemType: 'FASTAPI ORCHESTRATOR',
-    primaryChip: 'WHISPER-GROQ DUAL DIE',
-    flowSteps: ['WEBRTC INGEST', 'WHISPER ASR', 'GROQ LLaMA 3', 'RUBRIC MATRIX', 'POSTGRES DB'],
-    moduleLayout: [
-      { name: 'Core Processor', type: 'core', pos: [0, 0], size: [1.1, 0.12, 1.1] },
-      { name: 'Whisper DSP', type: 'coprocessor', pos: [-1.3, -0.4], size: [0.65, 0.08, 0.65] },
-      { name: 'Groq Inference', type: 'coprocessor', pos: [-1.3, 0.4], size: [0.65, 0.08, 0.65] },
-      { name: 'Redis Cache', type: 'memory', pos: [1.2, -0.4], size: [0.55, 0.06, 0.8] },
-      { name: 'Postgres Vault', type: 'vault', pos: [1.2, 0.5], size: [0.55, 0.08, 0.6] }
-    ],
-    tracePaths: [
-      [[-1.8, 0], [-1.3, 0], [-0.55, 0], [0.55, 0], [1.2, 0], [1.8, 0]],
-      [[-1.3, -0.4], [-1.3, 0], [-0.55, 0]],
-      [[0.55, 0], [1.2, 0.5]]
-    ]
-  },
+const StoneRidgeConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="stoneridge.wellness/booking/dispatch"
+    badge="ONLINE APPOINTMENT ENGINE"
+    accentColor="#14b8a6"
+    lines={[
+      "[SCHEDULE] Real-time calendar availability matrix queried",
+      "[BOOKING] Appointment confirmed for client session ID: SR-9410",
+      "[ALERT] Automated SMS & Email calendar invitation sent"
+    ]}
+    statLabel="BOOKING LATENCY"
+    statVal="<80MS RESERVATION"
+  />
+);
 
-  // 02 / AI VOICE ASSISTANT — SPEECH PIPELINE
-  'ai-voice-assistant': {
-    unitCode: 'VOICE-DSP // SP-02',
-    systemType: 'LOW-LATENCY AUDIO BUS',
-    primaryChip: 'STREAMING TTS/ASR SOC',
-    flowSteps: ['MIC BUFFER', 'PCM-16 STREAM', 'WHISPER V3', 'LLaMA REASON', 'EDGE-TTS'],
-    moduleLayout: [
-      { name: 'DSP Hub', type: 'core', pos: [-0.2, 0], size: [1.0, 0.1, 1.0] },
-      { name: 'Audio DAC', type: 'io', pos: [-1.4, 0], size: [0.5, 0.07, 0.8] },
-      { name: 'Whisper Unit', type: 'coprocessor', pos: [1.0, -0.45], size: [0.7, 0.08, 0.7] },
-      { name: 'TTS Synth', type: 'coprocessor', pos: [1.0, 0.45], size: [0.7, 0.08, 0.7] }
-    ],
-    tracePaths: [
-      [[-1.4, 0], [-0.2, 0], [1.0, -0.45]],
-      [[-0.2, 0], [1.0, 0.45], [1.6, 0.45]]
-    ]
-  },
+const MIPLConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="wordpress.org/plugins/mipl-store-locator"
+    badge="WORDPRESS PLUGIN & MAPS API"
+    accentColor="#ef4444"
+    lines={[
+      "[GEOCODE] User coordinates resolved via HTML5 Geolocation",
+      "[HAVERSINE] Mathematical distance calculation executed across 250+ stores",
+      "[UI] Map pin bounds fitted with radius filtering in 12ms"
+    ]}
+    statLabel="PLUGIN DOWNLOADS"
+    statVal="OFFICIAL WP REPO"
+  />
+);
 
-  // 03 / EMAIL & PDF AUTOMATION — EXTRACTION ENGINE
-  'email-pdf-automation': {
-    unitCode: 'DOC-PARSER // EX-03',
-    systemType: 'OCR ASYNC ENGINE',
-    primaryChip: 'TESSERACT-PYMUPDF ALU',
-    flowSteps: ['IMAP INBOX', 'ATTACHMENT UNPACK', 'TESSERACT OCR', 'REGEX FILTER', 'SQL WRITE'],
-    moduleLayout: [
-      { name: 'Parser Engine', type: 'core', pos: [-0.3, 0], size: [1.1, 0.1, 0.9] },
-      { name: 'OCR Buffer', type: 'memory', pos: [-1.4, 0], size: [0.6, 0.06, 0.9] },
-      { name: 'Rule Engine', type: 'coprocessor', pos: [0.8, -0.4], size: [0.65, 0.08, 0.65] },
-      { name: 'Export Vault', type: 'vault', pos: [0.8, 0.45], size: [0.65, 0.08, 0.65] }
-    ],
-    tracePaths: [
-      [[-1.7, 0], [-1.4, 0], [-0.3, 0], [0.8, -0.4]],
-      [[-0.3, 0], [0.8, 0.45], [1.5, 0.45]]
-    ]
-  },
+const AUSkincareConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="auskincare.co.in/performance/audit"
+    badge="CORE WEB VITALS & SEO"
+    accentColor="#eab308"
+    lines={[
+      "[LIGHTHOUSE] Mobile performance score benchmarked at 98/100",
+      "[SEO] Technical Schema.org markup parsed by Googlebot with zero errors",
+      "[OPTIMIZE] Critical CSS inlined with sub-second LCP (Largest Contentful Paint)"
+    ]}
+    statLabel="CORE WEB VITALS"
+    statVal="98/100 SPEED"
+  />
+);
 
-  // 04 / MULIKA STORE — TRANSACTION ENGINE
-  'mulika-store': {
-    unitCode: 'COMMERCE // TX-04',
-    systemType: 'ECOMMERCE GATEWAY',
-    primaryChip: 'RAZORPAY TOKEN SEC',
-    flowSteps: ['CATALOG REPO', 'CART REDIS', 'CHECKOUT FLOW', 'RAZORPAY GATEWAY', 'ORDER DB'],
-    moduleLayout: [
-      { name: 'Commerce Core', type: 'core', pos: [0, 0], size: [1.0, 0.12, 1.0] },
-      { name: 'Cart Cache', type: 'memory', pos: [-1.2, -0.35], size: [0.6, 0.06, 0.7] },
-      { name: 'Catalog Unit', type: 'memory', pos: [-1.2, 0.45], size: [0.6, 0.06, 0.7] },
-      { name: 'Payment HSM', type: 'coprocessor', pos: [1.2, 0], size: [0.75, 0.09, 0.75] }
-    ],
-    tracePaths: [
-      [[-1.2, 0.45], [-1.2, 0], [0, 0], [1.2, 0], [1.7, 0]],
-      [[-1.2, -0.35], [-1.2, 0]]
-    ]
-  },
+const PDFSecurityConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="security.internal/redact/enclave"
+    badge="PII REDACTION & AUDIT"
+    accentColor="#d946ef"
+    lines={[
+      "[ENCLAVE] PyMuPDF security scanner initialized in secure runtime",
+      "[REGEX] 14 sensitive Aadhaar / PAN numbers identified and redacted",
+      "[COMPLIANCE] Irreversible pixel rasterization applied with audit hash log"
+    ]}
+    statLabel="AUDIT INTEGRITY"
+    statVal="100% COMPLIANT"
+  />
+);
 
-  // 05 / HIGHNESS PLATFORM — ENTERPRISE ADMIN
-  'highness-platform': {
-    unitCode: 'ENTERPRISE // MG-05',
-    systemType: 'BUSINESS CONTROL PLANE',
-    primaryChip: 'MULTI-TENANT PHP-SQL',
-    flowSteps: ['AUTH HANDSHAKE', 'ROLE ACL', 'INVENTORY REPO', 'ANALYTICS ETL', 'CLIENT CRM'],
-    moduleLayout: [
-      { name: 'Admin Host', type: 'core', pos: [-0.2, 0], size: [1.2, 0.1, 1.0] },
-      { name: 'ACL Matrix', type: 'coprocessor', pos: [-1.3, 0], size: [0.6, 0.07, 0.8] },
-      { name: 'Inventory Array', type: 'memory', pos: [1.1, -0.4], size: [0.6, 0.06, 0.6] },
-      { name: 'CRM Pipeline', type: 'vault', pos: [1.1, 0.4], size: [0.6, 0.08, 0.6] }
-    ],
-    tracePaths: [
-      [[-1.6, 0], [-1.3, 0], [-0.2, 0], [1.1, -0.4]],
-      [[-0.2, 0], [1.1, 0.4]]
-    ]
-  },
+const PDFSplitterConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="tools.local/pdf-batch-splitter"
+    badge="PYTHON DESKTOP UTILITY"
+    accentColor="#6366f1"
+    lines={[
+      "[BATCH] Ingested 500-page bundled document archive",
+      "[DECONSTRUCT] Extracted single-page records via custom regex filename matching",
+      "[EXPORT] 500 documents cataloged and sorted into target folders in 3.4s"
+    ]}
+    statLabel="PROCESSING SPEED"
+    statVal="500 PGS IN 3.4S"
+  />
+);
 
-  // 06 / STONE RIDGE WELLNESS — BOOKING PLATFORM
-  'stone-ridge-wellness': {
-    unitCode: 'SCHEDULER // BK-06',
-    systemType: 'RESERVATION DISPATCHER',
-    primaryChip: 'TIME-SLOT MATRIX',
-    flowSteps: ['SERVICE SELECT', 'SLOT ENGINE', 'CALENDAR SYNC', 'PAY CONFIRM', 'SMS DISPATCH'],
-    moduleLayout: [
-      { name: 'Scheduler Core', type: 'core', pos: [0, 0], size: [1.0, 0.1, 0.9] },
-      { name: 'Calendar Engine', type: 'coprocessor', pos: [-1.2, 0], size: [0.6, 0.07, 0.7] },
-      { name: 'Booking Ledger', type: 'vault', pos: [1.2, 0], size: [0.6, 0.08, 0.7] }
-    ],
-    tracePaths: [
-      [[-1.6, 0], [-1.2, 0], [0, 0], [1.2, 0], [1.6, 0]]
-    ]
-  },
+const ScorecardConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="analytics.internal/scorecard/metrics"
+    badge="REAL-TIME METRICS MATRIX"
+    accentColor="#0ea5e9"
+    lines={[
+      "[ANALYTICS] Ingested 50,000 raw performance event logs",
+      "[ALGORITHM] Real-time team ranking algorithm calculated without lag",
+      "[EXPORT] Automated PDF executive scorecard generated in 1.2s"
+    ]}
+    statLabel="METRIC ACCURACY"
+    statVal="REAL-TIME RANKINGS"
+  />
+);
 
-  // 07 / MIPL STORE LOCATOR — WORDPRESS PLUGIN
-  'mipl-store-locator': {
-    unitCode: 'GEO-LOCATOR // MP-07',
-    systemType: 'SPATIAL DISTANCE MATRIX',
-    primaryChip: 'GOOGLE MAPS API ENGINE',
-    flowSteps: ['USER GEOCODE', 'HAVERSINE ALU', 'RADIUS FILTER', 'STOCKIST DB', 'MAP RENDER'],
-    moduleLayout: [
-      { name: 'Spatial Core', type: 'core', pos: [-0.1, 0], size: [1.1, 0.1, 0.9] },
-      { name: 'Geocode Buffer', type: 'io', pos: [-1.3, 0], size: [0.6, 0.06, 0.8] },
-      { name: 'Distance Math', type: 'coprocessor', pos: [1.1, -0.35], size: [0.6, 0.08, 0.6] },
-      { name: 'Stockist Vault', type: 'vault', pos: [1.1, 0.45], size: [0.6, 0.08, 0.6] }
-    ],
-    tracePaths: [
-      [[-1.6, 0], [-1.3, 0], [-0.1, 0], [1.1, -0.35]],
-      [[-0.1, 0], [1.1, 0.45], [1.6, 0.45]]
-    ]
-  },
+const EcommerceStoreConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="store-engine.internal/gateway/ledger"
+    badge="TRANSACTIONAL STORE ENGINE"
+    accentColor="#10b981"
+    lines={[
+      "[INVENTORY] Automated multi-channel stock sync executed",
+      "[PAYMENT] Razorpay token verified with zero-trust cryptographic signature",
+      "[ORDER] Coupon validation and automated invoice dispatch completed"
+    ]}
+    statLabel="PAYMENT SUCCESS"
+    statVal="99.9% RELIABILITY"
+  />
+);
 
-  // 08 / AU SKINCARE — SEO & PERFORMANCE
-  'au-skincare': {
-    unitCode: 'WEB-VITALS // PF-08',
-    systemType: 'SEO COMPLIANCE ENGINE',
-    primaryChip: 'EDGE CACHE ACCELERATOR',
-    flowSteps: ['STATIC ASSETS', 'SCHEMA MARKUP', 'CRITICAL CSS', 'EDGE CDN', 'GOOGLE INDEX'],
-    moduleLayout: [
-      { name: 'Edge Engine', type: 'core', pos: [0, 0], size: [1.0, 0.1, 1.0] },
-      { name: 'Schema Cache', type: 'memory', pos: [-1.2, 0], size: [0.6, 0.06, 0.8] },
-      { name: 'Performance Monitor', type: 'coprocessor', pos: [1.2, 0], size: [0.6, 0.08, 0.8] }
-    ],
-    tracePaths: [
-      [[-1.6, 0], [-1.2, 0], [0, 0], [1.2, 0], [1.6, 0]]
-    ]
-  },
+const WeatherConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="weather.mayur.dev/api/telemetry"
+    badge="OPENWEATHER METEOROLOGY"
+    accentColor="#38bdf8"
+    lines={[
+      "[REST API] OpenWeather worldwide atmospheric endpoints queried in 32ms",
+      "[GEO CACHE] Cached local forecasts in browser localStorage for offline use",
+      "[RENDER] Dynamic weather state transitions rendered at 60fps"
+    ]}
+    statLabel="QUERY LATENCY"
+    statVal="32MS API RESPONSE"
+  />
+);
 
-  // 09 / PDF SECURITY REDACTOR — COMPLIANCE TOOL
-  'pdf-security-redactor': {
-    unitCode: 'SEC-REDACT // CP-09',
-    systemType: 'PII CRYPTO SANITIZER',
-    primaryChip: 'ZERO-TRUST ENCLAVE',
-    flowSteps: ['PII REGEX SCAN', 'IRREVERSIBLE MASK', 'HASH VERIFY', 'COMPLIANCE LOG', 'SECURE PDF'],
-    moduleLayout: [
-      { name: 'Crypto Enclave', type: 'core', pos: [0, 0], size: [1.1, 0.14, 1.1] },
-      { name: 'Masking ALU', type: 'coprocessor', pos: [-1.2, 0], size: [0.65, 0.08, 0.7] },
-      { name: 'Audit Vault', type: 'vault', pos: [1.2, 0], size: [0.65, 0.09, 0.7] }
-    ],
-    tracePaths: [
-      [[-1.6, 0], [-1.2, 0], [0, 0], [1.2, 0], [1.6, 0]]
-    ]
-  },
+const GenericConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="architecture.mayur.dev/system"
+    badge="SYSTEM ARCHITECTURE"
+    accentColor="#8b5cf6"
+    lines={[
+      "[INIT] Production backend microservice pipeline initialized",
+      "[DATABASE] Connection pool established with sub-millisecond query execution",
+      "[STATUS] Health check passed with 100% uptime"
+    ]}
+    statLabel="UPTIME"
+    statVal="99.98% RELIABLE"
+  />
+);
 
-  // 10 / PDF MERGER SPLITTER — DESKTOP APP
-  'pdf-merger-splitter': {
-    unitCode: 'DOC-SPLIT // UT-10',
-    systemType: 'BATCH BUNDLE DISPATCHER',
-    primaryChip: 'PYMUPDF STREAM WORKER',
-    flowSteps: ['BUNDLE INGEST', 'PAGE SPLIT', 'PATTERN RENAME', 'COLLATION', 'OUTPUT DIR'],
-    moduleLayout: [
-      { name: 'Dispatch Unit', type: 'core', pos: [-0.3, 0], size: [1.0, 0.1, 0.9] },
-      { name: 'Worker Die 1', type: 'coprocessor', pos: [0.9, -0.4], size: [0.55, 0.07, 0.55] },
-      { name: 'Worker Die 2', type: 'coprocessor', pos: [0.9, 0.4], size: [0.55, 0.07, 0.55] },
-      { name: 'Ingest Buffer', type: 'io', pos: [-1.3, 0], size: [0.5, 0.06, 0.7] }
-    ],
-    tracePaths: [
-      [[-1.6, 0], [-1.3, 0], [-0.3, 0], [0.9, -0.4]],
-      [[-0.3, 0], [0.9, 0.4], [1.5, 0.4]]
-    ]
-  },
+// Generic Reusable Console Component for remaining projects
+const GenericProjectConsole: React.FC<{
+  number: string;
+  title: string;
+  route: string;
+  badge: string;
+  accentColor: string;
+  lines: string[];
+  statLabel: string;
+  statVal: string;
+}> = ({ number, title, route, badge, accentColor, lines, statLabel, statVal }) => (
+  <div className="w-full h-full flex flex-col justify-between p-4 sm:p-5 relative z-10 text-white/90 font-mono">
+    <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+      <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
+        </div>
+        <span className="text-white/30 text-xs ml-1">/</span>
+        <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">
+          {route}
+        </span>
+      </div>
 
-  // 11 / SCORECARD DASHBOARD — ANALYTICS
-  'scorecard-dashboard': {
-    unitCode: 'ANALYTICS // SC-11',
-    systemType: 'REAL-TIME KPI ENGINE',
-    primaryChip: 'AGGREGATION PIPELINE',
-    flowSteps: ['LOG STREAM', 'RANKING ALGO', 'GAUGE MATRIX', 'CHART ENGINE', 'PDF EXPORT'],
-    moduleLayout: [
-      { name: 'Metrics Hub', type: 'core', pos: [-0.1, 0], size: [1.1, 0.1, 0.95] },
-      { name: 'Aggregation Unit', type: 'coprocessor', pos: [-1.2, 0], size: [0.6, 0.07, 0.7] },
-      { name: 'KPI Flash Array', type: 'memory', pos: [1.1, -0.35], size: [0.55, 0.06, 0.55] },
-      { name: 'Report Buffer', type: 'vault', pos: [1.1, 0.4], size: [0.55, 0.07, 0.55] }
-    ],
-    tracePaths: [
-      [[-1.6, 0], [-1.2, 0], [-0.1, 0], [1.1, -0.35]],
-      [[-0.1, 0], [1.1, 0.4]]
-    ]
-  },
+      <div className="flex items-center gap-2">
+        <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accentColor }} />
+        <span className="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase" style={{ color: accentColor }}>
+          {badge}
+        </span>
+      </div>
+    </div>
 
-  // 12 / E-COMMERCE STORE ENGINE — PAYMENT BACKEND
-  'ecommerce-store-engine': {
-    unitCode: 'LEDGER-GATE // EC-12',
-    systemType: 'FINANCIAL TRANSACTION BUS',
-    primaryChip: 'WOO-RAZORPAY TOKEN SEC',
-    flowSteps: ['CART SYNC', 'GATEWAY API', 'LEDGER WRITE', 'STOCK DECREMENT', 'INVOICE SEND'],
-    moduleLayout: [
-      { name: 'Ledger Core', type: 'core', pos: [0, 0], size: [1.05, 0.11, 1.0] },
-      { name: 'Inventory Unit', type: 'memory', pos: [-1.2, 0], size: [0.6, 0.06, 0.75] },
-      { name: 'Gateway Auth', type: 'coprocessor', pos: [1.2, 0], size: [0.65, 0.08, 0.75] }
-    ],
-    tracePaths: [
-      [[-1.6, 0], [-1.2, 0], [0, 0], [1.2, 0], [1.6, 0]]
-    ]
-  },
+    <div className="my-auto py-3 space-y-2">
+      <div className="rounded-xl border border-white/10 bg-black/50 p-3.5 space-y-2">
+        {lines.map((line, lIdx) => (
+          <div key={lIdx} className="flex items-center gap-2 text-[10px] sm:text-[11px] text-white/80">
+            <span className="text-white/30">0{lIdx + 1}</span>
+            <span style={{ color: lIdx === 1 ? accentColor : 'inherit' }}>{line}</span>
+          </div>
+        ))}
+      </div>
+    </div>
 
-  // 13 / WEATHER DASHBOARD — TELEMETRY
-  'weather-dashboard': {
-    unitCode: 'WEATHER // CL-13',
-    systemType: 'METEOROLOGY API GATEWAY',
-    primaryChip: 'OPENWEATHER STREAM SOC',
-    flowSteps: ['REST QUERY', 'PAYLOAD PARSER', 'GEO CACHE', 'DOM TELEMETRY', 'AUTO-REFRESH'],
-    moduleLayout: [
-      { name: 'Telemetry Core', type: 'core', pos: [-0.1, 0], size: [1.0, 0.1, 0.9] },
-      { name: 'API Receiver', type: 'io', pos: [-1.2, 0], size: [0.5, 0.06, 0.7] },
-      { name: 'Geo Cache', type: 'memory', pos: [1.1, -0.35], size: [0.55, 0.06, 0.55] },
-      { name: 'Render Queue', type: 'vault', pos: [1.1, 0.4], size: [0.55, 0.07, 0.55] }
-    ],
-    tracePaths: [
-      [[-1.5, 0], [-1.2, 0], [-0.1, 0], [1.1, -0.35]],
-      [[-0.1, 0], [1.1, 0.4]]
-    ]
-  }
-};
-
-const DEFAULT_SPEC: ProjectArchitectureSpec = {
-  unitCode: 'SYSTEM // UN-00',
-  systemType: 'DISTRIBUTED ARCHITECTURE',
-  primaryChip: 'HOST RUNTIME PROCESSOR',
-  flowSteps: ['INGESTION', 'PROCESSING', 'VERIFICATION', 'DEPLOYMENT'],
-  moduleLayout: [
-    { name: 'Host Core', type: 'core', pos: [0, 0], size: [1.1, 0.1, 1.1] },
-    { name: 'Memory', type: 'memory', pos: [-1.2, 0], size: [0.6, 0.06, 0.8] },
-    { name: 'Vault', type: 'vault', pos: [1.2, 0], size: [0.6, 0.08, 0.8] }
-  ],
-  tracePaths: [
-    [[-1.6, 0], [-1.2, 0], [0, 0], [1.2, 0], [1.6, 0]]
-  ]
-};
+    <div className="flex items-center justify-between text-[9px] text-white/40 border-t border-white/10 pt-2">
+      <span className="font-bold" style={{ color: accentColor }}>
+        {number} // {title}
+      </span>
+      <span className="text-white/70 font-bold">{statLabel}: {statVal}</span>
+    </div>
+  </div>
+);
