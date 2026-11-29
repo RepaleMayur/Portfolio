@@ -383,11 +383,17 @@ export const ContactSection: React.FC = () => {
     let dragHistory: { t: number; a: number }[] = [];
 
     const onPointerDown = (e: PointerEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
       dragState = { theta: currentAngle };
       isSwinging = true;
       isSettling = false;
       dragHistory = [];
-      grabEl.setPointerCapture(e.pointerId);
+      try {
+        grabEl.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore if pointer capture is unsupported in emulated touch environments
+      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -422,9 +428,9 @@ export const ContactSection: React.FC = () => {
     };
 
     grabEl.addEventListener('pointerdown', onPointerDown);
-    grabEl.addEventListener('pointermove', onPointerMove);
-    grabEl.addEventListener('pointerup', onPointerUp);
-    grabEl.addEventListener('pointercancel', onPointerUp);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
 
     // 7. Render & Physics Loop
     let isVisible = true;
@@ -529,9 +535,9 @@ export const ContactSection: React.FC = () => {
       shadowEl.style.height = `${1.1 * tileSize}px`;
       shadowEl.style.transform = `translate(${bobX - 0.27 * tileSize}px, ${bobY - 0.13 * tileSize}px) rotate(${currentAngle}rad)`;
 
-      grabEl.style.width = `${1.35 * tileSize}px`;
-      grabEl.style.height = `${1.35 * tileSize}px`;
-      grabEl.style.transform = `translate(${bobX - 0.675 * tileSize}px, ${bobY - 0.675 * tileSize}px)`;
+      grabEl.style.width = `${1.7 * tileSize}px`;
+      grabEl.style.height = `${1.7 * tileSize}px`;
+      grabEl.style.transform = `translate(${bobX - 0.85 * tileSize}px, ${bobY - 0.85 * tileSize}px)`;
 
       // Live physics telemetry readout (no React re-renders)
       if (telemetryEl) {
@@ -556,9 +562,9 @@ export const ContactSection: React.FC = () => {
       resizeObserver.disconnect();
       document.fonts?.removeEventListener?.('loadingdone', onFontsLoaded);
       grabEl.removeEventListener('pointerdown', onPointerDown);
-      grabEl.removeEventListener('pointermove', onPointerMove);
-      grabEl.removeEventListener('pointerup', onPointerUp);
-      grabEl.removeEventListener('pointercancel', onPointerUp);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
       tileGeo.dispose();
       tileMat.dispose();
       facePlaneGeo.dispose();
@@ -667,6 +673,7 @@ export const ContactSection: React.FC = () => {
           ref={grabRef}
           aria-hidden="true"
           data-cursor="GRAB"
+          data-lenis-prevent
           className="absolute top-0 left-0 w-px h-px rounded-[30%] z-[6] cursor-grab active:cursor-grabbing touch-none"
         />
 
