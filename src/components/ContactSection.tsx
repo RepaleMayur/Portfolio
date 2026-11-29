@@ -371,18 +371,21 @@ export const ContactSection: React.FC = () => {
     };
 
     // 6. Physics & Interactive Pointer Dragging
-    let phase = 0;
-    let displacement = 0;
-    let springVel = 0;
     let currentAngle = 0;
+    let springVel = 0;
     let angularVel = 0;
     let prevSign = 1;
     let questionIdx = 0;
+    let hasInitializedAngle = false;
+    let isSwinging = false;
+    let isSettling = false;
     let dragState: { theta: number } | null = null;
     let dragHistory: { t: number; a: number }[] = [];
 
     const onPointerDown = (e: PointerEvent) => {
       dragState = { theta: currentAngle };
+      isSwinging = true;
+      isSettling = false;
       dragHistory = [];
       grabEl.setPointerCapture(e.pointerId);
     };
@@ -392,7 +395,7 @@ export const ContactSection: React.FC = () => {
       const rect = container.getBoundingClientRect();
       const px = e.clientX - rect.left;
       const py = e.clientY - rect.top;
-      dragState.theta = Math.atan2(px - pivot.x, py - pivot.y);
+      dragState.theta = Math.max(-1.2, Math.min(1.2, Math.atan2(px - pivot.x, py - pivot.y)));
       dragHistory.push({ t: performance.now(), a: dragState.theta });
       if (dragHistory.length > 6) dragHistory.shift();
     };
@@ -405,7 +408,17 @@ export const ContactSection: React.FC = () => {
             Math.max(0.016, (dragHistory[dragHistory.length - 1].t - dragHistory[0].t) / 1000)
           : 0;
       dragState = null;
-      springVel = Math.max(-9.5, Math.min(9.5, releaseVel));
+      if (prefersReducedMotion) {
+        isSwinging = false;
+        isSettling = true;
+        springVel = 0;
+      } else {
+        // Ensure a gentle minimum push if the user dragged and let go softly
+        const clamped = Math.max(-9.5, Math.min(9.5, releaseVel));
+        springVel = Math.abs(clamped) < 0.6 && Math.abs(currentAngle) < 0.15 ? -2.4 : clamped;
+        isSwinging = true;
+        isSettling = false;
+      }
     };
 
     grabEl.addEventListener('pointerdown', onPointerDown);
@@ -437,22 +450,42 @@ export const ContactSection: React.FC = () => {
 
       updateLayout(false);
 
-      // Smooth harmonic oscillation with natural readable dwell at swing extremes (~4.4s period)
-      phase += (2 * Math.PI * dt) / 4.4;
-      const shapedWave = Math.tanh(1.65 * Math.sin(phase)) / Math.tanh(1.65);
-      const baseAngle = prefersReducedMotion ? 0 : maxAngle * shapedWave;
-
-      // Lightly damped spring solver so grab & flick swings smoothly 2-3 times
-      if (dragState) {
-        displacement = dragState.theta - baseAngle;
-        springVel = 0;
-      } else {
-        springVel += (-10.5 * displacement - 0.36 * springVel) * dt;
-        displacement += springVel * dt;
+      if (!hasInitializedAngle && maxAngle > 0) {
+        currentAngle = maxAngle;
+        hasInitializedAngle = true;
       }
 
       const prevAngle = currentAngle;
-      currentAngle = Math.max(-1.2, Math.min(1.2, baseAngle + displacement));
+
+      if (dragState) {
+        currentAngle = dragState.theta;
+        springVel = 0;
+      } else if (isSwinging) {
+        // Symmetric gravity pendulum around 0 so grab & release swings 2-3 times across all messages
+        springVel += (-9.0 * currentAngle - 0.45 * springVel) * dt;
+        currentAngle += springVel * dt;
+
+        // Once swing energy decays after ~2-3 oscillations, smoothly settle to rest at +maxAngle
+        const energy = 0.5 * springVel * springVel + 4.5 * currentAngle * currentAngle;
+        if (energy < 0.09) {
+          isSwinging = false;
+          isSettling = true;
+        }
+      } else if (isSettling) {
+        const diff = maxAngle - currentAngle;
+        currentAngle += diff * Math.min(1, 5.5 * dt);
+        springVel = 0;
+        if (Math.abs(diff) < 0.001) {
+          currentAngle = maxAngle;
+          isSettling = false;
+        }
+      } else {
+        // Stationary at rest (+maxAngle, full LET'S TALK visible)
+        currentAngle = maxAngle;
+        springVel = 0;
+      }
+
+      currentAngle = Math.max(-1.2, Math.min(1.2, currentAngle));
       angularVel = (currentAngle - prevAngle) / Math.max(1e-4, dt);
 
       // Position & Aerodynamic 3D Banking
@@ -648,7 +681,7 @@ export const ContactSection: React.FC = () => {
             THREE.JS + SPRING SOLVER
           </span>
           <span className="text-white/65 font-bold">
-            GRAB &amp; FLICK THE PENDULUM · CLICK TO EMAIL
+            DRAG &amp; RELEASE PENDULUM · CLICK TO EMAIL
           </span>
           <span ref={telemetryRef} className="tabular-nums text-white/55 font-bold">
             θ: +0.0° · ω: 0.00 rad/s
