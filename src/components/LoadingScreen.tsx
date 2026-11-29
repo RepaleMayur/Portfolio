@@ -227,13 +227,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             style={{ background: currentItem.glowGradient }}
           />
 
-          {/* Top Header: Apple India Experience Badge & Skip Pill */}
-          <div className="absolute top-6 left-6 right-6 sm:top-8 sm:left-10 sm:right-10 flex justify-between items-center z-20">
-            <div className="flex items-center gap-2 text-white/40 text-[10px] sm:text-xs font-mono uppercase tracking-widest">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>India Setup Experience</span>
-            </div>
-
+          {/* Top Header: Skip Pill */}
+          <div className="absolute top-6 right-6 sm:top-8 sm:right-10 flex justify-end items-center z-20">
             <button
               onClick={(e) => {
                 e.stopPropagation();
