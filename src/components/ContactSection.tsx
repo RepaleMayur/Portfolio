@@ -220,12 +220,12 @@ export const ContactSection: React.FC = () => {
 
     const getTileSize = () => {
       return Math.min(
-        isMobile ? Math.min(0.22 * width, 88) : Math.min(Math.max(0.088 * width, 96), 146),
-        0.16 * height
+        isMobile ? Math.min(0.20 * width, 78) : Math.min(Math.max(0.088 * width, 96), 146),
+        0.15 * height
       );
     };
 
-    const getPivotY = () => -height * (isMobile ? 1.85 : 1.15);
+    const getPivotY = () => -height * (isMobile ? 1.25 : 1.15);
 
     const measureTextBounds = (): { l: number; r: number; t: number; b: number } => {
       const rect = container.getBoundingClientRect();
@@ -259,18 +259,19 @@ export const ContactSection: React.FC = () => {
 
       if (!textBounds) {
         let shrink = 1;
+        const minShrink = isMobile ? 0.78 : 0.5;
         container.style.setProperty('--pd-shrink', '1');
         for (let iter = 0; iter < 8; iter++) {
           const measured = measureTextBounds();
           const tSize = getTileSize();
           const pY = getPivotY();
           const len = measured.b + 1.05 * tSize - pY;
-          const clearancePad = isMobile ? 20 : 38;
+          const clearancePad = isMobile ? 10 : 38;
           const angleNeeded = Math.atan(
             (Math.max(width / 2 - measured.l, measured.r - width / 2) + clearancePad) /
               (measured.t - pY)
           );
-          const angleLimit = Math.asin(Math.min(0.98, (width / 2 - tSize * (isMobile ? 0.5 : 0.7)) / len));
+          const angleLimit = Math.asin(Math.min(0.98, (width / 2 - tSize * (isMobile ? 0.8 : 0.7)) / len));
           const footTop = height - (isMobile ? 64 : 74);
           const bottomEdge = measured.b + 1.55 * tSize;
 
@@ -279,12 +280,12 @@ export const ContactSection: React.FC = () => {
           const scaleX = angleNeeded > angleLimit ? Math.tan(angleLimit) / Math.tan(angleNeeded) : 1;
           const scaleY =
             bottomEdge > footTop
-              ? Math.max(0.35, (footTop - 1.55 * tSize - measured.t) / Math.max(1, measured.b - measured.t))
+              ? Math.max(minShrink, (footTop - 1.55 * tSize - measured.t) / Math.max(1, measured.b - measured.t))
               : 1;
 
-          shrink = Math.max(0.35, shrink * Math.max(0.6, Math.min(scaleX, scaleY)) * 0.98);
+          shrink = Math.max(minShrink, shrink * Math.max(0.6, Math.min(scaleX, scaleY)) * 0.98);
           container.style.setProperty('--pd-shrink', String(shrink));
-          if (shrink <= 0.35) {
+          if (shrink <= minShrink) {
             measureTextBounds();
             break;
           }
@@ -295,14 +296,14 @@ export const ContactSection: React.FC = () => {
       pivot = { x: width / 2, y: getPivotY() };
 
       const targetLen = bounds.b + 1.05 * tileSize - pivot.y;
-      const clearancePad = isMobile ? 20 : 38;
+      const clearancePad = isMobile ? 10 : 38;
       let targetAngle = Math.atan(
         (Math.max(width / 2 - bounds.l, bounds.r - width / 2) + clearancePad) /
           (bounds.t - pivot.y)
       );
       targetAngle = Math.min(
         targetAngle,
-        Math.asin(Math.min(0.98, (width / 2 - tileSize * (isMobile ? 0.45 : 0.65)) / targetLen))
+        Math.asin(Math.min(0.98, (width / 2 - tileSize * (isMobile ? 0.8 : 0.65)) / targetLen))
       );
 
       cordLength = snap || !cordLength ? targetLen : cordLength + (targetLen - cordLength) * 0.15;
@@ -604,24 +605,24 @@ export const ContactSection: React.FC = () => {
         <div className="absolute inset-0 z-[2] pointer-events-none">
           <p
             ref={questionWrapperRef}
-            className="absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-[#A1A1AA] will-change-[clip-path]"
+            className="absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[14vh] sm:pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-[#A1A1AA] will-change-[clip-path]"
             style={{
-              fontSize: 'calc(clamp(48px, 10vw, 168px) * var(--pd-shrink, 1))',
+              fontSize: 'calc(clamp(42px, 11.5vw, 168px) * var(--pd-shrink, 1))',
             }}
           >
-            <span ref={questionTextRef} className="block max-w-[11ch]">
+            <span ref={questionTextRef} className="block max-w-[9ch] sm:max-w-[11ch]">
               {QUESTIONS[0]}
             </span>
           </p>
 
           <p
             ref={answerWrapperRef}
-            className="pd-a absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-white will-change-[clip-path]"
+            className="pd-a absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[14vh] sm:pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-white will-change-[clip-path]"
             style={{
-              fontSize: 'calc(clamp(48px, 10vw, 168px) * var(--pd-shrink, 1))',
+              fontSize: 'calc(clamp(42px, 11.5vw, 168px) * var(--pd-shrink, 1))',
             }}
           >
-            <span ref={answerTextRef} className="block max-w-[10ch] text-white">
+            <span ref={answerTextRef} className="block max-w-[8ch] sm:max-w-[10ch] text-white">
               LET&apos;S <span className="text-[#EF53DE]">TALK ↗</span>
             </span>
           </p>
