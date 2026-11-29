@@ -12,6 +12,7 @@ import { SmoothScroll } from './components/SmoothScroll';
 import { CustomCursor } from './components/CustomCursor';
 
 // Lazy load heavy / deferred modals & pages to optimize initial mobile loading speed
+const PendulumSection = lazy(() => import('./components/PendulumSection').then(m => ({ default: m.PendulumSection })));
 const AllProjectsPage = lazy(() => import('./components/AllProjectsPage').then(m => ({ default: m.AllProjectsPage })));
 const CommandPalette = lazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
 const TerminalCLI = lazy(() => import('./components/TerminalCLI').then(m => ({ default: m.TerminalCLI })));
@@ -124,6 +125,11 @@ export function App() {
 
         {/* 6. EXPERIENCE TIMELINE & STATS - LIGHT SECTION (#F4F4F6) */}
         <ExperienceSection />
+
+        {/* 6.5. INTERACTIVE PHYSICS & WEBGL PENDULUM RIG */}
+        <Suspense fallback={<div className="h-[520px] bg-[#F4F4F6]" />}>
+          <PendulumSection />
+        </Suspense>
 
         {/* 7. CONTACT SECTION & MINIMAL FOOTER - DARK SECTION (#09090B) */}
         <ContactSection />
