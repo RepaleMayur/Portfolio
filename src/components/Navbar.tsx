@@ -66,62 +66,34 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
           <span>MAYUR REPALE</span>
         </a>
 
-        {/* Right: Studio Links with Pixel-Perfect Vertical Roll Hover Effect */}
-        <div className="flex items-center gap-2 sm:gap-6 md:gap-8 font-mono text-[11px] sm:text-xs uppercase tracking-widest">
+        {/* Right: Clean Editorial Navigation Links */}
+        <div className="flex items-center gap-1 sm:gap-4 md:gap-6 font-mono text-[11px] sm:text-xs uppercase tracking-widest">
           <button
             onClick={() => scrollToSection('projects')}
-            className="group relative h-9 px-2 overflow-hidden inline-flex items-center align-middle bg-transparent border-0 cursor-pointer active:scale-95 transition-transform"
+            className="px-2.5 py-2 text-white/70 hover:text-white transition-colors cursor-pointer bg-transparent border-0 active:scale-95"
           >
-            <div className="flex flex-col transition-transform duration-300 ease-out group-hover:-translate-y-1/2">
-              <span className="h-9 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
-                WORK
-              </span>
-              <span className="h-9 flex items-center leading-none text-white font-bold whitespace-nowrap">
-                VIEW WORK ↗
-              </span>
-            </div>
+            WORK
           </button>
 
           <button
             onClick={() => scrollToSection('about')}
-            className="group relative h-9 px-2 overflow-hidden hidden sm:inline-flex items-center align-middle bg-transparent border-0 cursor-pointer active:scale-95 transition-transform"
+            className="hidden sm:inline-block px-2.5 py-2 text-white/70 hover:text-white transition-colors cursor-pointer bg-transparent border-0 active:scale-95"
           >
-            <div className="flex flex-col transition-transform duration-300 ease-out group-hover:-translate-y-1/2">
-              <span className="h-9 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
-                ABOUT
-              </span>
-              <span className="h-9 flex items-center leading-none text-white font-bold whitespace-nowrap">
-                KNOW ME ↗
-              </span>
-            </div>
+            ABOUT
           </button>
 
           <button
             onClick={() => scrollToSection('experience')}
-            className="group relative h-9 px-2 overflow-hidden hidden md:inline-flex items-center align-middle bg-transparent border-0 cursor-pointer active:scale-95 transition-transform"
+            className="hidden md:inline-block px-2.5 py-2 text-white/70 hover:text-white transition-colors cursor-pointer bg-transparent border-0 active:scale-95"
           >
-            <div className="flex flex-col transition-transform duration-300 ease-out group-hover:-translate-y-1/2">
-              <span className="h-9 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
-                EXPERIENCE
-              </span>
-              <span className="h-9 flex items-center leading-none text-white font-bold whitespace-nowrap">
-                TIMELINE ↗
-              </span>
-            </div>
+            EXPERIENCE
           </button>
 
           <button
             onClick={() => scrollToSection('contact')}
-            className="group relative h-9 px-2 overflow-hidden inline-flex items-center align-middle bg-transparent border-0 cursor-pointer active:scale-95 transition-transform"
+            className="px-2.5 py-2 text-white/70 hover:text-white transition-colors cursor-pointer bg-transparent border-0 active:scale-95"
           >
-            <div className="flex flex-col transition-transform duration-300 ease-out group-hover:-translate-y-1/2">
-              <span className="h-9 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
-                CONTACT
-              </span>
-              <span className="h-9 flex items-center leading-none text-white font-bold whitespace-nowrap">
-                LET&apos;S TALK ↗
-              </span>
-            </div>
+            CONTACT
           </button>
 
           {/* Command Palette Trigger Button (Visible on Mobile & Desktop) */}
@@ -133,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
                 window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
               }
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-md bg-white/5 border border-white/10 hover:bg-white/15 text-white/70 hover:text-white text-[10px] font-mono transition-all cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[32px] rounded-md bg-white/5 border border-white/10 hover:bg-white/15 text-white/70 hover:text-white text-[10px] font-mono transition-all cursor-pointer active:scale-95 ml-1"
             title="Search projects & actions (Ctrl+K)"
           >
             <Search className="w-3.5 h-3.5 text-purple-400" />
