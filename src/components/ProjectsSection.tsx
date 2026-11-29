@@ -121,17 +121,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onViewAllProje
 
                 {/* Architectural Visual Container */}
                 <div
-                  className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0C0E14] shadow-2xl transition-all duration-500 group-hover:border-purple-500/40 w-full h-[240px] sm:h-[320px] md:h-[370px]"
+                  className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0C0E14] shadow-2xl transition-all duration-500 group-hover:border-white/25 w-full h-[240px] sm:h-[320px] md:h-[370px]"
                 >
-                  {/* Top Floating Badge */}
-                  <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-20 flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-[#09090B]/80 backdrop-blur-md border border-white/10 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-white/70 font-semibold">
-                      ARCHITECTURAL SCHEMATIC
-                    </span>
-                  </div>
-
                   {/* Visual Render Component */}
-                  <div className="w-full h-full group-hover:scale-[1.01] transition-transform duration-500">
+                  <div className="w-full h-full">
                     <ProjectCoverVisual
                       projectId={proj.id}
                       projectNumber={proj.number}

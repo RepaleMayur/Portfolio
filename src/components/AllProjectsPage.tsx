@@ -129,29 +129,21 @@ export const AllProjectsPage: React.FC<AllProjectsPageProps> = ({ onBackToHome }
                   </a>
                 </div>
 
-                {/* Landscape Abstract Visual Showcase Container */}
+                {/* Landscape Visual Showcase Container */}
                 <div
-                  className={`relative overflow-hidden rounded-2xl border border-white/15 bg-[#09090B] shadow-2xl transition-all duration-500 group-hover:border-purple-500/40 ${proj.layout === 'full'
+                  className={`relative overflow-hidden rounded-2xl border border-white/10 bg-[#09090B] shadow-2xl transition-all duration-500 group-hover:border-white/25 ${proj.layout === 'full'
                       ? 'w-full h-[250px] sm:h-[340px] md:h-[380px]'
                       : proj.layout === 'right'
                         ? 'w-full md:w-[82%] ml-auto h-[220px] sm:h-[300px] md:h-[340px]'
                         : 'w-full md:w-[88%] h-[220px] sm:h-[300px] md:h-[340px]'
                     }`}
                 >
-                  <div className="w-full h-full group-hover:scale-[1.02] transition-transform duration-700">
+                  <div className="w-full h-full">
                     <ProjectCoverVisual
                       projectId={proj.id}
                       projectNumber={proj.number}
                       projectTitle={proj.title}
                     />
-                  </div>
-                  <div className="absolute inset-0 bg-[#09090B]/95 backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all duration-300 p-6 sm:p-8 flex flex-col justify-end pointer-events-none">
-                    <span className="font-mono text-xs text-purple-400 font-bold uppercase tracking-widest mb-2">
-                      {proj.category}
-                    </span>
-                    <p className="font-mono text-xs sm:text-sm text-white/90 max-w-xl leading-relaxed">
-                      {proj.description}
-                    </p>
                   </div>
                 </div>
 
