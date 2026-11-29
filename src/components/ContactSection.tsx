@@ -260,16 +260,17 @@ export const ContactSection: React.FC = () => {
       if (!textBounds) {
         let shrink = 1;
         container.style.setProperty('--pd-shrink', '1');
-        for (let iter = 0; iter < 6; iter++) {
+        for (let iter = 0; iter < 8; iter++) {
           const measured = measureTextBounds();
           const tSize = getTileSize();
           const pY = getPivotY();
           const len = measured.b + 1.05 * tSize - pY;
+          const clearancePad = isMobile ? 20 : 38;
           const angleNeeded = Math.atan(
-            (Math.max(width / 2 - measured.l, measured.r - width / 2) + (isMobile ? 12 : 26)) /
+            (Math.max(width / 2 - measured.l, measured.r - width / 2) + clearancePad) /
               (measured.t - pY)
           );
-          const angleLimit = Math.asin(Math.min(0.98, (width / 2 - tSize * (isMobile ? 0.5 : 0.75)) / len));
+          const angleLimit = Math.asin(Math.min(0.98, (width / 2 - tSize * (isMobile ? 0.5 : 0.7)) / len));
           const footTop = height - (isMobile ? 64 : 74);
           const bottomEdge = measured.b + 1.55 * tSize;
 
@@ -278,12 +279,12 @@ export const ContactSection: React.FC = () => {
           const scaleX = angleNeeded > angleLimit ? Math.tan(angleLimit) / Math.tan(angleNeeded) : 1;
           const scaleY =
             bottomEdge > footTop
-              ? Math.max(0.5, (footTop - 1.55 * tSize - measured.t) / Math.max(1, measured.b - measured.t))
+              ? Math.max(0.35, (footTop - 1.55 * tSize - measured.t) / Math.max(1, measured.b - measured.t))
               : 1;
 
-          shrink = Math.max(0.5, shrink * Math.max(0.6, Math.min(scaleX, scaleY)) * 0.99);
+          shrink = Math.max(0.35, shrink * Math.max(0.6, Math.min(scaleX, scaleY)) * 0.98);
           container.style.setProperty('--pd-shrink', String(shrink));
-          if (shrink <= 0.5) {
+          if (shrink <= 0.35) {
             measureTextBounds();
             break;
           }
@@ -294,13 +295,14 @@ export const ContactSection: React.FC = () => {
       pivot = { x: width / 2, y: getPivotY() };
 
       const targetLen = bounds.b + 1.05 * tileSize - pivot.y;
+      const clearancePad = isMobile ? 20 : 38;
       let targetAngle = Math.atan(
-        (Math.max(width / 2 - bounds.l, bounds.r - width / 2) + (isMobile ? 12 : 26)) /
+        (Math.max(width / 2 - bounds.l, bounds.r - width / 2) + clearancePad) /
           (bounds.t - pivot.y)
       );
       targetAngle = Math.min(
         targetAngle,
-        Math.asin(Math.min(0.98, (width / 2 - tileSize * (isMobile ? 0.5 : 0.75)) / targetLen))
+        Math.asin(Math.min(0.98, (width / 2 - tileSize * (isMobile ? 0.45 : 0.65)) / targetLen))
       );
 
       cordLength = snap || !cordLength ? targetLen : cordLength + (targetLen - cordLength) * 0.15;
@@ -435,9 +437,10 @@ export const ContactSection: React.FC = () => {
 
       updateLayout(false);
 
-      // Harmonic base oscillation (~3.4s period)
-      phase += (2 * Math.PI * dt) / 3.4;
-      const baseAngle = prefersReducedMotion ? 0 : maxAngle * Math.sin(phase);
+      // Smooth harmonic oscillation with natural readable dwell at swing extremes (~4.4s period)
+      phase += (2 * Math.PI * dt) / 4.4;
+      const shapedWave = Math.tanh(1.65 * Math.sin(phase)) / Math.tanh(1.65);
+      const baseAngle = prefersReducedMotion ? 0 : maxAngle * shapedWave;
 
       // Damped spring solver when dragged or released
       if (dragState) {
