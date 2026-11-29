@@ -66,47 +66,51 @@ export const ProjectCoverVisual: React.FC<ProjectCoverVisualProps> = ({
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.65; // High visibility exposure
 
     // 3. Precision Industrial Studio Lighting (threejs-lighting)
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
-    scene.add(ambientLight);
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x475569, 2.4);
+    scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
-    keyLight.position.set(4, 7, 5);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    keyLight.position.set(5, 8, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xa78bfa, 0.6);
-    rimLight.position.set(-5, -2, -4);
+    const fillLight = new THREE.DirectionalLight(0xe2e8f0, 2.2);
+    fillLight.position.set(-6, 4, 4);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xa5b4fc, 1.8);
+    rimLight.position.set(0, 5, -6);
     scene.add(rimLight);
 
     // 4. Physical 3D Architecture Board Assembly
     const boardGroup = new THREE.Group();
     scene.add(boardGroup);
 
-    // 4.A Matte Anodized Substrate PCB Plate
+    // 4.A Slate-Titanium Substrate PCB Plate (High Contrast)
     const substrateGeo = new THREE.BoxGeometry(4.2, 0.08, 2.6);
     const substrateMat = new THREE.MeshStandardMaterial({
-      color: 0x121216,
-      metalness: 0.35,
-      roughness: 0.65
+      color: 0x334155, // Slate 700 - clearly visible surface
+      metalness: 0.65,
+      roughness: 0.35
     });
     const substrate = new THREE.Mesh(substrateGeo, substrateMat);
     substrate.position.y = -0.04;
     boardGroup.add(substrate);
 
-    // Substrate Edge Bevel Hairline
+    // Substrate Edge Bevel (Bright Silver Outline)
     const edgeLines = new THREE.LineSegments(
       new THREE.EdgesGeometry(substrateGeo),
-      new THREE.LineBasicMaterial({ color: 0x27272a, transparent: true, opacity: 0.8 })
+      new THREE.LineBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.9 })
     );
     substrate.add(edgeLines);
 
-    // 4.B Etched Orthogonal Circuit Bus Traces
+    // 4.B Etched Gold Circuit Bus Traces (Crisp & Readable)
     const traceMaterial = new THREE.LineBasicMaterial({
-      color: 0x3f3f46,
+      color: 0xf59e0b, // Industrial Gold Traces
       transparent: true,
-      opacity: 0.7
+      opacity: 0.85
     });
 
     spec.tracePaths.forEach(pts => {
@@ -116,23 +120,23 @@ export const ProjectCoverVisual: React.FC<ProjectCoverVisualProps> = ({
       boardGroup.add(line);
     });
 
-    // 4.C Concrete Hardware Modules (Chips, Co-processors, Flash Dies)
+    // 4.C Concrete Hardware Modules (High-Contrast Materials)
     const chipBodyMat = new THREE.MeshStandardMaterial({
-      color: 0x1c1c22,
+      color: 0x1e293b, // Dark Silicon
       metalness: 0.85,
-      roughness: 0.28
+      roughness: 0.22
     });
 
     const heatSpreaderMat = new THREE.MeshStandardMaterial({
-      color: 0x272730,
-      metalness: 0.9,
+      color: 0x94a3b8, // Brushed Nickel Aluminum
+      metalness: 0.92,
       roughness: 0.18
     });
 
     const memoryMat = new THREE.MeshStandardMaterial({
-      color: 0x18181e,
-      metalness: 0.7,
-      roughness: 0.4
+      color: 0x1e3a8a, // Cobalt High-Speed Memory
+      metalness: 0.75,
+      roughness: 0.3
     });
 
     const moduleMeshes: THREE.Mesh[] = [];
@@ -151,33 +155,37 @@ export const ProjectCoverVisual: React.FC<ProjectCoverVisualProps> = ({
       boardGroup.add(mesh);
       moduleMeshes.push(mesh);
 
-      // Edge outline on chip
+      // Bright Edge outline on chip
       const chipEdges = new THREE.LineSegments(
         new THREE.EdgesGeometry(modGeo),
-        new THREE.LineBasicMaterial({ color: 0x52525b, transparent: true, opacity: 0.6 })
+        new THREE.LineBasicMaterial({ 
+          color: mod.type === 'core' ? 0xffffff : mod.type === 'memory' ? 0x60a5fa : 0xe2e8f0, 
+          transparent: true, 
+          opacity: 0.85 
+        })
       );
       mesh.add(chipEdges);
 
       // Status pin dot on top of primary core
       if (mod.type === 'core') {
-        const pinGeo = new THREE.BoxGeometry(0.08, 0.02, 0.08);
+        const pinGeo = new THREE.BoxGeometry(0.1, 0.02, 0.1);
         const pinMat = new THREE.MeshStandardMaterial({
-          color: 0xa78bfa,
-          emissive: 0x8b5cf6,
-          emissiveIntensity: 0.8
+          color: 0xf59e0b, // Gold alignment corner dot
+          metalness: 0.9,
+          roughness: 0.1
         });
         const pin = new THREE.Mesh(pinGeo, pinMat);
-        pin.position.set(w / 2 - 0.1, h / 2 + 0.01, -d / 2 + 0.1);
+        pin.position.set(w / 2 - 0.12, h / 2 + 0.01, -d / 2 + 0.12);
         mesh.add(pin);
       }
     });
 
-    // 4.D Signal Data Packet Travelling along main bus
-    const packetGeo = new THREE.SphereGeometry(0.05, 16, 16);
+    // 4.D Radiant Signal Data Packet Travelling along main bus
+    const packetGeo = new THREE.SphereGeometry(0.06, 16, 16);
     const packetMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      emissive: 0xa78bfa,
-      emissiveIntensity: 1.8
+      emissive: 0xa855f7,
+      emissiveIntensity: 2.5
     });
     const packet = new THREE.Mesh(packetGeo, packetMat);
     boardGroup.add(packet);
@@ -287,8 +295,16 @@ export const ProjectCoverVisual: React.FC<ProjectCoverVisualProps> = ({
   return (
     <div 
       ref={containerRef}
-      className="w-full h-full relative overflow-hidden bg-[#0a0a0c] flex flex-col justify-between p-4 sm:p-5 select-none font-mono"
+      className="w-full h-full relative overflow-hidden bg-[#0c0c0f] flex flex-col justify-between p-4 sm:p-5 select-none font-mono"
     >
+      {/* Soft Radial Studio Illumination Pedestal */}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle at 50% 50%, rgba(51, 65, 85, 0.28) 0%, rgba(12, 12, 15, 0.95) 75%)'
+        }}
+      />
+
       {/* Top Architectural Header */}
       <div className="relative z-10 flex items-center justify-between w-full border-b border-white/5 pb-2.5">
         <div className="flex items-center gap-2">

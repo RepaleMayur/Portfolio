@@ -238,7 +238,7 @@ export const Project3DSection: React.FC = () => {
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.6; // High visibility exposure
     rendererRef.current = renderer;
 
     // 4. OrbitControls
@@ -253,24 +253,41 @@ export const Project3DSection: React.FC = () => {
     controls.autoRotateSpeed = 0.8;
     controlsRef.current = controls;
 
-    // 5. Studio Lighting Rig (Restrained Industrial Studio)
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
-    scene.add(ambientLight);
+    // 5. Studio Lighting Rig (High-Contrast Industrial CAD Studio)
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x475569, 2.4);
+    scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
-    keyLight.position.set(5, 8, 6);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    keyLight.position.set(6, 10, 8);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xa78bfa, 0.6);
-    rimLight.position.set(-6, -2, -5);
+    const fillLight = new THREE.DirectionalLight(0xe2e8f0, 2.2);
+    fillLight.position.set(-7, 5, 5);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xa5b4fc, 2.0);
+    rimLight.position.set(0, 6, -8);
     scene.add(rimLight);
 
     // Subtle Ground Grid Plane
-    const grid = new THREE.GridHelper(16, 24, 0x3f3f46, 0x18181b);
+    const grid = new THREE.GridHelper(16, 24, 0x64748b, 0x334155);
     grid.position.y = -1.8;
     (grid.material as THREE.Material).transparent = true;
-    (grid.material as THREE.Material).opacity = 0.18;
+    (grid.material as THREE.Material).opacity = 0.35;
     scene.add(grid);
+
+    // Soft Ground Radial Stage
+    const stageGeo = new THREE.RingGeometry(2.5, 5.0, 64);
+    const stageMat = new THREE.MeshBasicMaterial({
+      color: 0x334155,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.15
+    });
+    const stage = new THREE.Mesh(stageGeo, stageMat);
+    stage.rotation.x = Math.PI / 2;
+    stage.position.y = -1.79;
+    scene.add(stage);
 
     // Root Group
     const rootGroup = new THREE.Group();
@@ -280,7 +297,7 @@ export const Project3DSection: React.FC = () => {
     // PHYSICAL INDUSTRIAL HARDWARE 3D MODELS
     // ==========================================
 
-    const createMat = (color: number, metal = 0.85, rough = 0.28, emissive = 0x000000, emissiveInt = 0) => {
+    const createMat = (color: number, metal = 0.85, rough = 0.25, emissive = 0x000000, emissiveInt = 0) => {
       return new THREE.MeshStandardMaterial({
         color,
         metalness: metal,
@@ -291,61 +308,95 @@ export const Project3DSection: React.FC = () => {
       });
     };
 
+    // Helper for crisp visible CAD edge lines
+    const addEdges = (mesh: THREE.Mesh, color = 0xe2e8f0, opacity = 0.75) => {
+      const edgeGeo = new THREE.EdgesGeometry(mesh.geometry);
+      const edgeLine = new THREE.LineSegments(
+        edgeGeo,
+        new THREE.LineBasicMaterial({ color, transparent: true, opacity })
+      );
+      mesh.add(edgeLine);
+    };
+
+    // Shared Materials (High Contrast & Visible Value Separation)
+    const silverChassisMat = createMat(0x475569, 0.75, 0.35); // Brushed dark titanium
+    const brushedAluminumMat = createMat(0xe2e8f0, 0.95, 0.18); // Bright silver aluminum
+    const polishedSteelMat = createMat(0xf8fafc, 0.98, 0.12); // Polished steel cages
+    const copperMat = createMat(0xd97706, 0.95, 0.2); // Copper heatpipes
+    const darkCavityMat = createMat(0x0f172a, 0.3, 0.7); // Dark port cavity
+
     // --- MODEL 0: RRIMS 1U ENTERPRISE SERVER BLADE ---
     const rrimsBlade = new THREE.Group();
     rrimsBlade.name = 'rrims';
 
     // 0.A Chassis Substrate Tray
     const chassisGeo = new THREE.BoxGeometry(4.8, 0.16, 2.8);
-    const chassisMat = createMat(0x18181c, 0.6, 0.5);
-    const chassis = new THREE.Mesh(chassisGeo, chassisMat);
+    const chassis = new THREE.Mesh(chassisGeo, silverChassisMat);
     chassis.position.y = -0.08;
+    addEdges(chassis, 0xe2e8f0, 0.85);
     rrimsBlade.add(chassis);
 
     // Chassis Lid (Separates vertically in exploded view)
     const lidGeo = new THREE.BoxGeometry(4.82, 0.04, 2.82);
-    const lidMat = createMat(0x272730, 0.9, 0.2);
+    const lidMat = createMat(0x94a3b8, 0.9, 0.2);
     const lid = new THREE.Mesh(lidGeo, lidMat);
     lid.position.y = 0.85;
     lid.name = 'lid';
+    addEdges(lid, 0xffffff, 0.9);
     rrimsBlade.add(lid);
 
-    // 0.B Dual CPU Heatsinks with Aluminum Fins
+    // 0.B Dual CPU Heatsinks with Layered Aluminum Fins
     const heatsinksGroup = new THREE.Group();
     heatsinksGroup.name = 'heatsinks';
     [-0.9, 0.1].forEach((posX) => {
       const hsGroup = new THREE.Group();
       hsGroup.position.set(posX, 0.35, 0);
 
-      // Heatsink Base
-      const hsBase = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.1, 0.85), createMat(0xb45309, 0.95, 0.15)); // Copper base
+      // Heatsink Copper Base
+      const hsBase = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.1, 0.9), copperMat);
+      addEdges(hsBase, 0xf59e0b, 0.8);
       hsGroup.add(hsBase);
 
-      // Layered Aluminum Fins
+      // Layered Aluminum Cooling Fins
       for (let f = 0; f < 8; f++) {
-        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.02, 0.85), createMat(0xd4d4d8, 0.9, 0.2));
-        fin.position.y = 0.06 + f * 0.05;
+        const fin = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.02, 0.9), brushedAluminumMat);
+        fin.position.y = 0.06 + f * 0.055;
+        addEdges(fin, 0xffffff, 0.7);
         hsGroup.add(fin);
       }
       heatsinksGroup.add(hsGroup);
     });
     rrimsBlade.add(heatsinksGroup);
 
-    // 0.C DDR5 ECC Memory Banks (8 Sticks)
+    // 0.C DDR5 ECC Memory Banks (8 Sticks with Gold Contacts)
     const ramGroup = new THREE.Group();
     ramGroup.name = 'ram';
     for (let r = 0; r < 8; r++) {
-      const ramStick = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.32, 0.8), createMat(0x18181b, 0.8, 0.3));
+      const ramStick = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.35, 0.85), createMat(0x1e3a8a, 0.7, 0.3));
       ramStick.position.set(0.7 + r * 0.12, 0.22, 0);
+      addEdges(ramStick, 0x60a5fa, 0.85);
+
+      // Gold Edge Fingers
+      const goldEdge = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.06, 0.85), createMat(0xf59e0b, 0.95, 0.1));
+      goldEdge.position.y = -0.15;
+      ramStick.add(goldEdge);
+
       ramGroup.add(ramStick);
     }
     rrimsBlade.add(ramGroup);
 
     // 0.D Front Optical Transceivers (Dual SFP28 cages)
     const sfpGroup = new THREE.Group();
-    [-0.2, 0.2].forEach(offZ => {
-      const cage = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.12, 0.25), createMat(0xa1a1aa, 0.95, 0.1));
+    [-0.25, 0.25].forEach(offZ => {
+      const cage = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.14, 0.28), polishedSteelMat);
       cage.position.set(2.2, 0.1, offZ);
+      addEdges(cage, 0xffffff, 0.9);
+
+      // Port Cavity
+      const cavity = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.08, 0.2), darkCavityMat);
+      cavity.position.set(0.2, 0, 0);
+      cage.add(cavity);
+
       sfpGroup.add(cage);
     });
     rrimsBlade.add(sfpGroup);
@@ -356,24 +407,27 @@ export const Project3DSection: React.FC = () => {
     storageBlade.visible = false;
 
     // 1.A Base Chassis
-    const stChassis = new THREE.Mesh(chassisGeo, chassisMat);
+    const stChassis = new THREE.Mesh(chassisGeo, silverChassisMat);
     stChassis.position.y = -0.08;
+    addEdges(stChassis, 0xe2e8f0, 0.85);
     storageBlade.add(stChassis);
 
-    // 1.B 4 Hot-Swap NVMe Drive Sleds
+    // 1.B 4 Hot-Swap NVMe Drive Sleds (Bright Brushed Steel)
     const sledsGroup = new THREE.Group();
     sledsGroup.name = 'sleds';
     for (let s = 0; s < 4; s++) {
-      const sled = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.35, 1.8), createMat(0x3f3f46, 0.9, 0.2));
+      const sled = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.35, 1.8), createMat(0x64748b, 0.85, 0.25));
       sled.position.set(-1.6 + s * 1.05, 0.24, 0.2);
+      addEdges(sled, 0xe2e8f0, 0.85);
 
-      // Handle on front
-      const handle = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.06, 0.08), createMat(0xa1a1aa, 0.95, 0.1));
+      // Silver Extraction Handle
+      const handle = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.06, 0.08), polishedSteelMat);
       handle.position.set(0, 0, 0.94);
+      addEdges(handle, 0xffffff, 0.95);
       sled.add(handle);
 
-      // Status indicator LED
-      const led = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.02), createMat(0x10b981, 0.5, 0.2, 0x10b981, 1.2));
+      // Status indicator LED (Bright Emerald)
+      const led = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.02), createMat(0x10b981, 0.4, 0.2, 0x10b981, 1.8));
       led.position.set(0.35, 0.1, 0.94);
       sled.add(led);
 
@@ -385,9 +439,10 @@ export const Project3DSection: React.FC = () => {
     const fanGroup = new THREE.Group();
     fanGroup.name = 'fans';
     for (let f = 0; f < 3; f++) {
-      const fanHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.3, 24), createMat(0x18181b, 0.7, 0.4));
+      const fanHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.32, 24), brushedAluminumMat);
       fanHousing.rotation.z = Math.PI / 2;
       fanHousing.position.set(-1.0 + f * 1.0, 0.25, -0.9);
+      addEdges(fanHousing, 0xffffff, 0.8);
       fanGroup.add(fanHousing);
     }
     storageBlade.add(fanGroup);
@@ -397,36 +452,73 @@ export const Project3DSection: React.FC = () => {
     routerBlade.name = 'nexus-gateway';
     routerBlade.visible = false;
 
-    // 2.A Switch Chassis
-    const rtrChassis = new THREE.Mesh(chassisGeo, chassisMat);
+    // 2.A Switch Chassis (Titanium Slate + White Edges)
+    const rtrChassis = new THREE.Mesh(chassisGeo, silverChassisMat);
     rtrChassis.position.y = -0.08;
+    addEdges(rtrChassis, 0xe2e8f0, 0.85);
     routerBlade.add(rtrChassis);
 
-    // 2.B Passive Top Heatsink Extrusion Block
-    const rtrHsGeo = new THREE.BoxGeometry(2.4, 0.35, 1.6);
-    const rtrHsMat = createMat(0x272730, 0.95, 0.15);
-    const rtrHeatsink = new THREE.Mesh(rtrHsGeo, rtrHsMat);
-    rtrHeatsink.position.set(0, 0.3, -0.2);
-    rtrHeatsink.name = 'routerHeatsink';
-    routerBlade.add(rtrHeatsink);
+    // 2.B Passive Top Extruded Aluminum Heatsink Array
+    const rtrHsGroup = new THREE.Group();
+    rtrHsGroup.name = 'routerHeatsink';
+    rtrHsGroup.position.set(0, 0.3, -0.2);
 
-    // 2.C 24x SFP28 Optical Port Cage Matrix
+    // Heatsink Base Plate
+    const hsBase = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.08, 1.6), createMat(0x94a3b8, 0.9, 0.2));
+    addEdges(hsBase, 0xffffff, 0.85);
+    rtrHsGroup.add(hsBase);
+
+    // 14 Individual Vertical Extrusion Cooling Fins (Brushed Aluminum)
+    for (let i = 0; i < 14; i++) {
+      const finX = -1.2 + i * 0.185;
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.38, 1.6), brushedAluminumMat);
+      fin.position.set(finX, 0.2, 0);
+      addEdges(fin, 0xffffff, 0.7);
+      rtrHsGroup.add(fin);
+    }
+    routerBlade.add(rtrHsGroup);
+
+    // 2.C 24x SFP28 Optical Port Cage Matrix (Nickel-Plated Steel + Dark Cavities)
     const portMatrixGroup = new THREE.Group();
     portMatrixGroup.name = 'portMatrix';
     for (let col = 0; col < 12; col++) {
       for (let row = 0; row < 2; row++) {
-        const port = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.12, 0.4), createMat(0xa1a1aa, 0.95, 0.1));
-        port.position.set(-1.8 + col * 0.32, 0.08 + row * 0.16, 1.2);
-        portMatrixGroup.add(port);
+        const portCage = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.14, 0.4), polishedSteelMat);
+        portCage.position.set(-1.8 + col * 0.32, 0.08 + row * 0.17, 1.2);
+        addEdges(portCage, 0xffffff, 0.9);
+
+        // Inner Optical Port Socket Cavity
+        const portCavity = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.09, 0.05), darkCavityMat);
+        portCavity.position.set(0, 0, 0.2);
+        portCage.add(portCavity);
+
+        // Green Link LED
+        const linkLed = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.02), createMat(0x10b981, 0.5, 0.2, 0x10b981, 1.8));
+        linkLed.position.set(0, 0.08, 0.2);
+        portCage.add(linkLed);
+
+        portMatrixGroup.add(portCage);
       }
     }
     routerBlade.add(portMatrixGroup);
 
-    // 2.D Dual Redundant Power Supplies at rear
+    // 2.D Dual Redundant Power Supplies at rear (Brushed Platinum + Blue LED)
     const psuGroup = new THREE.Group();
     [-0.7, 0.7].forEach(posX => {
-      const psu = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.38, 0.9), createMat(0x1c1c22, 0.85, 0.3));
+      const psu = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.38, 0.9), createMat(0x64748b, 0.85, 0.25));
       psu.position.set(posX, 0.25, -1.0);
+      addEdges(psu, 0xe2e8f0, 0.85);
+
+      // Handle
+      const psuHandle = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.08, 0.08), polishedSteelMat);
+      psuHandle.position.set(0, 0, -0.46);
+      psu.add(psuHandle);
+
+      // AC Power LED
+      const psuLed = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.02), createMat(0x38bdf8, 0.5, 0.2, 0x38bdf8, 1.8));
+      psuLed.position.set(0.3, 0.1, -0.46);
+      psu.add(psuLed);
+
       psuGroup.add(psu);
     });
     routerBlade.add(psuGroup);
@@ -491,7 +583,7 @@ export const Project3DSection: React.FC = () => {
 
       // Animate Model 2 (Router Appliance)
       if (routerBlade.visible) {
-        rtrHeatsink.position.y = 0.3 + exp * 0.9;
+        rtrHsGroup.position.y = 0.3 + exp * 0.9;
         portMatrixGroup.position.z = 0 + exp * 0.4;
         routerBlade.rotation.y = Math.sin(currentTime * 0.0004) * 0.15;
       }
@@ -641,6 +733,14 @@ export const Project3DSection: React.FC = () => {
           {/* Left Column (8 cols): Interactive 3D Canvas Viewport */}
           <div className="lg:col-span-8 relative rounded-2xl border border-white/10 bg-[#0c0c0f] overflow-hidden flex flex-col min-h-[520px] sm:min-h-[580px]">
 
+            {/* Radial Studio Spotlight Pedestal */}
+            <div 
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background: 'radial-gradient(circle at 50% 50%, rgba(71, 85, 105, 0.28) 0%, rgba(12, 12, 15, 0.95) 80%)'
+              }}
+            />
+
             {/* Canvas Header HUD */}
             <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
               <div className="flex items-center gap-2">
@@ -689,13 +789,13 @@ export const Project3DSection: React.FC = () => {
                   >
                     <button
                       onClick={() => setActiveHotspot(isSelected ? null : hs.id)}
-                      className={`group relative flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-mono backdrop-blur-md transition-all cursor-pointer ${
+                      className={`group relative flex items-center gap-1.5 px-3 py-1 rounded-full border text-[10px] font-mono backdrop-blur-md transition-all cursor-pointer shadow-xl ${
                         isSelected
-                          ? 'border-white/50 bg-white/20 text-white'
-                          : 'border-white/15 bg-black/70 text-white/70 hover:border-white/30 hover:text-white'
+                          ? 'border-white bg-white text-black font-bold ring-2 ring-white/50'
+                          : 'border-white/30 bg-[#1e293b]/95 text-white hover:border-white/70 hover:bg-[#334155]'
                       }`}
                     >
-                      <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-white/60'}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-black' : 'bg-emerald-400 animate-pulse'}`} />
                       <span className="font-semibold tracking-wider">{hs.label}</span>
                     </button>
 
