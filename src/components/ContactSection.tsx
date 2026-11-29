@@ -586,7 +586,7 @@ export const ContactSection: React.FC = () => {
             }}
           >
             <span ref={answerTextRef} className="block max-w-[10ch] text-white">
-              LET&apos;S <span className="text-[#B600A8]">TALK ↗</span>
+              LET&apos;S <span className="text-[#EF53DE]">TALK ↗</span>
             </span>
           </p>
         </div>
@@ -661,7 +661,7 @@ export const ContactSection: React.FC = () => {
               <span className="text-white/40 block mb-2 font-bold">EMAIL</span>
               <a
                 href="mailto:mayurrepale55@gmail.com"
-                className="text-white hover:text-[#B600A8] transition-colors font-bold block break-all text-[11px] sm:text-sm"
+                className="text-white hover:text-[#EF53DE] transition-colors font-bold block break-all text-[11px] sm:text-sm"
               >
                 mayurrepale55@gmail.com
               </a>
@@ -671,7 +671,7 @@ export const ContactSection: React.FC = () => {
               <span className="text-white/40 block mb-2 font-bold">PHONE</span>
               <a
                 href="tel:+919834486575"
-                className="text-white hover:text-[#B600A8] transition-colors font-bold block"
+                className="text-white hover:text-[#EF53DE] transition-colors font-bold block"
               >
                 +91 98344 86575
               </a>
@@ -683,7 +683,7 @@ export const ContactSection: React.FC = () => {
                 href="https://www.linkedin.com/in/mayur-repale-969683225"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white hover:text-[#B600A8] transition-colors font-bold inline-flex items-center gap-1"
+                className="text-white hover:text-[#EF53DE] transition-colors font-bold inline-flex items-center gap-1"
               >
                 <span>LINKEDIN</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -696,7 +696,7 @@ export const ContactSection: React.FC = () => {
                 href="https://github.com/RepaleMayur"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white hover:text-[#B600A8] transition-colors font-bold inline-flex items-center gap-1"
+                className="text-white hover:text-[#EF53DE] transition-colors font-bold inline-flex items-center gap-1"
               >
                 <span>GITHUB</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

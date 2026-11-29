@@ -153,7 +153,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => soundFX.playClick()}
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white font-medium text-xs shadow-lg flex items-center space-x-2 hover:opacity-95 transition-opacity"
+              className="px-6 py-2.5 rounded-lg bg-[#F4F4F6] hover:bg-white text-[#09090B] font-semibold text-xs flex items-center space-x-2 transition-colors"
             >
               <span>Live Application</span>
               <ExternalLink className="w-4 h-4" />

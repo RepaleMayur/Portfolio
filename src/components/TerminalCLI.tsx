@@ -278,7 +278,7 @@ Type 'neofetch' for system overview, 'ask <question>' for AI agent, or 'help' fo
             <span>MayurOS v7.4 PowerShell Engine Active</span>
           </div>
           <h1 className="font-display font-black text-3xl sm:text-5xl text-white tracking-tight">
-            Mayur Repale <span className="bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">PowerShell Console</span>
+            Mayur Repale <span className="text-[#EF53DE]">PowerShell Console</span>
           </h1>
           <p className="text-xs sm:text-sm font-mono text-slate-400 mt-2 max-w-2xl mx-auto">
             Welcome! Interact with Mayur&apos;s background, skills, and projects via command-line, or toggle to the visual GUI portfolio anytime.
@@ -292,7 +292,7 @@ Type 'neofetch' for system overview, 'ask <question>' for AI agent, or 'help' fo
                 if (onSwitchToVisual) onSwitchToVisual();
               }}
               onMouseEnter={() => soundFX.playHover()}
-              className="px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-cyan-600 to-emerald-500 text-white font-display font-semibold text-xs shadow-xl shadow-indigo-500/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center space-x-2"
+              className="px-6 py-3 rounded-lg bg-[#F4F4F6] hover:bg-white text-[#09090B] font-display font-semibold text-xs border border-white/10 active:scale-95 transition-all flex items-center space-x-2"
             >
               <Layout className="w-4 h-4" />
               <span>Switch to Visual GUI Portfolio Mode</span>

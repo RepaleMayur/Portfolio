@@ -104,7 +104,7 @@ const RRIMSConsole: React.FC<{ number: string; title: string }> = ({ number }) =
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           <span className="text-[9px] sm:text-[10px] text-emerald-400 font-bold tracking-widest">
             LIVE // 48MS
           </span>
@@ -217,7 +217,7 @@ const AIVoiceConsole: React.FC<{ number: string; title: string }> = ({ number })
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
           <span className="text-[9px] sm:text-[10px] text-cyan-400 font-bold tracking-widest">
             SUB-500MS PIPELINE
           </span>
@@ -234,7 +234,7 @@ const AIVoiceConsole: React.FC<{ number: string; title: string }> = ({ number })
             <div className="w-12 h-12 rounded-full border border-cyan-400 bg-cyan-950/40" />
           </div>
           <div className="relative z-10 text-center space-y-1">
-            <Radio className="w-5 h-5 text-cyan-400 mx-auto animate-pulse" />
+            <Radio className="w-5 h-5 text-cyan-400 mx-auto" />
             <span className="text-[9px] text-white/60 block font-bold">24kHz MONO PCM</span>
             <span className="text-[8px] text-cyan-300 block">ZERO-BUFFER AUDIO STREAM</span>
           </div>
@@ -298,7 +298,7 @@ const EmailPDFConsole: React.FC<{ number: string; title: string }> = ({ number }
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           <span className="text-[9px] sm:text-[10px] text-emerald-400 font-bold tracking-widest">
             OCR 99.8% PRECISION
           </span>
@@ -405,7 +405,7 @@ const MulikaStoreConsole: React.FC<{ number: string; title: string }> = ({ numbe
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
           <span className="text-[9px] sm:text-[10px] text-amber-400 font-bold tracking-widest">
             WOOCOMMERCE + RAZORPAY
           </span>
