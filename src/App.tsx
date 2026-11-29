@@ -1,4 +1,5 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
+import { LoadingScreen } from './components/LoadingScreen';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { MarqueeSection } from './components/MarqueeSection';
@@ -16,6 +17,7 @@ const CommandPalette = lazy(() => import('./components/CommandPalette').then(m =
 const TerminalCLI = lazy(() => import('./components/TerminalCLI').then(m => ({ default: m.TerminalCLI })));
 
 export function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [currentView, setCurrentView] = useState<'home' | 'projects'>('home');
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
@@ -78,6 +80,9 @@ export function App() {
   return (
     <SmoothScroll>
       <div className="bg-[#09090B] min-h-screen text-[#D7E2EA] font-sans selection:bg-purple-600 selection:text-white">
+        {/* APPLE-STYLE 'HELLO' INTRO LOADING SCREEN */}
+        {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+
         {/* DESKTOP MINIMAL CUSTOM TRAILING CURSOR */}
         <CustomCursor />
 
