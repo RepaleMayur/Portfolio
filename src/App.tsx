@@ -1,7 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { LoadingScreen } from './components/LoadingScreen';
 import { Navbar } from './components/Navbar';
-import { ScrollFilmHero } from './components/ScrollFilmHero';
+import { HeroSection } from './components/HeroSection';
 import { MarqueeSection } from './components/MarqueeSection';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -107,8 +107,8 @@ export function App() {
         {/* MINIMAL CREATIVE STUDIO NAVBAR */}
         <Navbar onOpenCommandPalette={() => setIsPaletteOpen(true)} />
 
-        {/* 1. APPLE-STYLE SCROLL-SCRUBBED ARCHITECTURE FILM */}
-        <ScrollFilmHero />
+        {/* 1. EDITORIAL HERO SECTION */}
+        <HeroSection />
 
         {/* 2. LIVE CODE MARQUEE SECTION */}
         <MarqueeSection />

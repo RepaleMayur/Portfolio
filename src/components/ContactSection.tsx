@@ -568,7 +568,7 @@ export const ContactSection: React.FC = () => {
         <div className="absolute inset-0 z-[2] pointer-events-none">
           <p
             ref={questionWrapperRef}
-            className="absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-[#5A5A5A] will-change-[clip-path]"
+            className="absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-[#A1A1AA] will-change-[clip-path]"
             style={{
               fontSize: 'calc(clamp(48px, 10vw, 168px) * var(--pd-shrink, 1))',
             }}
@@ -580,13 +580,13 @@ export const ContactSection: React.FC = () => {
 
           <p
             ref={answerWrapperRef}
-            className="pd-a absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-[#B600A8] will-change-[clip-path]"
+            className="pd-a absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-white will-change-[clip-path]"
             style={{
               fontSize: 'calc(clamp(48px, 10vw, 168px) * var(--pd-shrink, 1))',
             }}
           >
-            <span ref={answerTextRef} className="block max-w-[10ch] text-[#B600A8]">
-              LET&apos;S TALK ↗
+            <span ref={answerTextRef} className="block max-w-[10ch] text-white">
+              LET&apos;S <span className="text-[#B600A8]">TALK ↗</span>
             </span>
           </p>
         </div>
