@@ -12,6 +12,7 @@ import { SmoothScroll } from './components/SmoothScroll';
 import { CustomCursor } from './components/CustomCursor';
 
 // Lazy load heavy / deferred modals & pages to optimize initial mobile loading speed
+const Project3DSection = lazy(() => import('./components/Project3DSection').then(m => ({ default: m.Project3DSection })));
 const AllProjectsPage = lazy(() => import('./components/AllProjectsPage').then(m => ({ default: m.AllProjectsPage })));
 const CommandPalette = lazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
 const TerminalCLI = lazy(() => import('./components/TerminalCLI').then(m => ({ default: m.TerminalCLI })));
@@ -118,6 +119,11 @@ export function App() {
 
         {/* 4. SELECTED WORKS (PROJECTS) - DARK SECTION (#09090B) CASE STUDIES */}
         <ProjectsSection onViewAllProjects={showAllProjects} />
+
+        {/* 4.5. 3D SYSTEM ARCHITECTURES // THREE.JS INTERACTIVE CAD LAB */}
+        <Suspense fallback={<div className="h-[520px] bg-[#09090b] flex items-center justify-center font-mono text-xs text-white/30">LOADING 3D ARCHITECTURES...</div>}>
+          <Project3DSection />
+        </Suspense>
 
         {/* 5. TECHNICAL SKILLS MATRIX - LIGHT SECTION (#F4F4F6) */}
         <ServicesSection />
