@@ -3,29 +3,26 @@ import React from 'react';
 interface CodeCard {
   filename: string;
   language: string;
-  badgeColor: string;
   codeLines: { num: number; tokens: { text: string; color: string }[] }[];
 }
 
 const CODE_CARDS: CodeCard[] = [
   {
-    filename: 'enrichment_engine.py',
+    filename: 'property_pipeline.py',
     language: 'PYTHON / FASTAPI',
-    badgeColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
     codeLines: [
-      { num: 1, tokens: [{ text: '@app.get', color: '#C792EA' }, { text: '("/api/v1/enrichment/{prop_id}")', color: '#ECC48D' }] },
-      { num: 2, tokens: [{ text: 'async def', color: '#C792EA' }, { text: ' enrich_data', color: '#82AAFF' }, { text: '(prop_id: ', color: '#D7E2EA' }, { text: 'str', color: '#FF5370' }, { text: '):', color: '#D7E2EA' }] },
+      { num: 1, tokens: [{ text: '@router.get', color: '#C792EA' }, { text: '("/api/v1/properties/{prop_id}")', color: '#ECC48D' }] },
+      { num: 2, tokens: [{ text: 'async def', color: '#C792EA' }, { text: ' get_property', color: '#82AAFF' }, { text: '(prop_id: ', color: '#D7E2EA' }, { text: 'str', color: '#FF5370' }, { text: '):', color: '#D7E2EA' }] },
       { num: 3, tokens: [{ text: '    cached = ', color: '#D7E2EA' }, { text: 'await', color: '#C792EA' }, { text: ' redis.get(f"prop:{prop_id}")', color: '#ECC48D' }] },
       { num: 4, tokens: [{ text: '    if', color: '#C792EA' }, { text: ' cached:', color: '#D7E2EA' }, { text: ' return', color: '#C792EA' }, { text: ' json.loads(cached)', color: '#82AAFF' }] },
-      { num: 5, tokens: [{ text: '    data = ', color: '#D7E2EA' }, { text: 'await', color: '#C792EA' }, { text: ' ai_pipeline.process(prop_id)', color: '#82AAFF' }] },
-      { num: 6, tokens: [{ text: '    await', color: '#C792EA' }, { text: ' redis.set(f"prop:{prop_id}", data, ex=3600)', color: '#ECC48D' }] },
-      { num: 7, tokens: [{ text: '    return', color: '#C792EA' }, { text: ' {"status": "ok", "result": data}', color: '#ECC48D' }] }
+      { num: 5, tokens: [{ text: '    record = ', color: '#D7E2EA' }, { text: 'await', color: '#C792EA' }, { text: ' db.fetch_one(query, {"id": prop_id})', color: '#82AAFF' }] },
+      { num: 6, tokens: [{ text: '    await', color: '#C792EA' }, { text: ' redis.set(f"prop:{prop_id}", json.dumps(record), ex=3600)', color: '#ECC48D' }] },
+      { num: 7, tokens: [{ text: '    return', color: '#C792EA' }, { text: ' {"status": "ok", "payload": record}', color: '#ECC48D' }] }
     ]
   },
   {
     filename: 'useRealtimeMetrics.ts',
     language: 'REACT / TYPESCRIPT',
-    badgeColor: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
     codeLines: [
       { num: 1, tokens: [{ text: 'export const', color: '#C792EA' }, { text: ' useRealtimeMetrics = (', color: '#82AAFF' }, { text: 'streamId: string', color: '#F78C6C' }, { text: ') => {', color: '#D7E2EA' }] },
       { num: 2, tokens: [{ text: '  const', color: '#C792EA' }, { text: ' [data, setData] = ', color: '#D7E2EA' }, { text: 'useState', color: '#82AAFF' }, { text: '<Metrics>(null);', color: '#FF5370' }] },
@@ -38,8 +35,7 @@ const CODE_CARDS: CodeCard[] = [
   },
   {
     filename: 'optimize_views.sql',
-    language: 'POSTGRESQL',
-    badgeColor: 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30',
+    language: 'POSTGRESQL / CTE',
     codeLines: [
       { num: 1, tokens: [{ text: 'WITH', color: '#C792EA' }, { text: ' property_analytics ', color: '#82AAFF' }, { text: 'AS', color: '#C792EA' }, { text: ' (', color: '#D7E2EA' }] },
       { num: 2, tokens: [{ text: '  SELECT', color: '#C792EA' }, { text: ' p.id, ', color: '#D7E2EA' }, { text: 'COUNT', color: '#82AAFF' }, { text: '(v.id) ', color: '#D7E2EA' }, { text: 'AS', color: '#C792EA' }, { text: ' total_views', color: '#F78C6C' }] },
@@ -53,7 +49,6 @@ const CODE_CARDS: CodeCard[] = [
   {
     filename: 'docker-compose.yml',
     language: 'DOCKER / DEVOPS',
-    badgeColor: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
     codeLines: [
       { num: 1, tokens: [{ text: 'services:', color: '#C792EA' }] },
       { num: 2, tokens: [{ text: '  api:', color: '#82AAFF' }] },
@@ -67,7 +62,6 @@ const CODE_CARDS: CodeCard[] = [
   {
     filename: 'RazorpayGateway.php',
     language: 'PHP / WOOCOMMERCE',
-    badgeColor: 'bg-purple-500/20 text-purple-400 border-purple-500/30',
     codeLines: [
       { num: 1, tokens: [{ text: 'public function', color: '#C792EA' }, { text: ' handle_webhook', color: '#82AAFF' }, { text: '( $request ) {', color: '#D7E2EA' }] },
       { num: 2, tokens: [{ text: '    $payload = ', color: '#D7E2EA' }, { text: '$request', color: '#FF5370' }, { text: '->get_json_params();', color: '#82AAFF' }] },
@@ -81,7 +75,6 @@ const CODE_CARDS: CodeCard[] = [
   {
     filename: 'auth_middleware.py',
     language: 'PYTHON / JWT',
-    badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
     codeLines: [
       { num: 1, tokens: [{ text: '@router.post', color: '#C792EA' }, { text: '("/auth/login")', color: '#ECC48D' }] },
       { num: 2, tokens: [{ text: 'async def', color: '#C792EA' }, { text: ' login', color: '#82AAFF' }, { text: '(form: ', color: '#D7E2EA' }, { text: 'OAuth2PasswordRequestForm', color: '#FF5370' }, { text: '):', color: '#D7E2EA' }] },
@@ -95,7 +88,7 @@ const CODE_CARDS: CodeCard[] = [
 ];
 
 export const MarqueeSection: React.FC = () => {
-  // 2 Duplicate sets (12 cards) creates a seamless infinite loop while staying under Safari's 4096px GPU texture memory limit
+  // 2 Duplicate sets (12 cards) creates a seamless infinite loop with low GPU overhead
   const row1Cards = [...CODE_CARDS, ...CODE_CARDS];
   const reversed = [...CODE_CARDS].reverse();
   const row2Cards = [...reversed, ...reversed];
@@ -103,19 +96,17 @@ export const MarqueeSection: React.FC = () => {
   const renderCodeCard = (card: CodeCard, idx: number) => (
     <div
       key={idx}
-      className="flex-shrink-0 w-[280px] xs:w-[310px] sm:w-[400px] bg-[#11131a] border border-[#D7E2EA]/15 rounded-xl sm:rounded-2xl p-3 sm:p-4.5 font-mono text-[10px] sm:text-xs shadow-lg hover:border-[#B600A8]/60 transition-colors duration-200 group select-none"
+      className="flex-shrink-0 w-[280px] xs:w-[310px] sm:w-[390px] bg-[#111317] border border-white/10 rounded-xl sm:rounded-2xl p-3 sm:p-4.5 font-mono text-[10px] sm:text-xs shadow-md hover:border-white/25 transition-colors duration-200 select-none transform-gpu"
     >
-      {/* Top Mac Window Controls & Tab Title */}
-      <div className="flex items-center justify-between pb-2.5 sm:pb-3.5 mb-2.5 sm:mb-3 border-b border-[#D7E2EA]/10">
-        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-          <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-rose-500/80 flex-shrink-0"></span>
-          <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-500/80 flex-shrink-0"></span>
-          <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500/80 flex-shrink-0"></span>
-          <span className="text-[#D7E2EA]/80 font-mono text-[11px] sm:text-xs font-semibold ml-1.5 sm:ml-2 group-hover:text-white transition-colors truncate">
+      {/* Top Quiet Chrome: Clean path marker & language tag */}
+      <div className="flex items-center justify-between pb-2.5 sm:pb-3 mb-2.5 sm:mb-3 border-b border-white/10">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-white/30 flex-shrink-0" />
+          <span className="text-white/80 font-mono text-[11px] sm:text-xs font-medium tracking-tight truncate">
             {card.filename}
           </span>
         </div>
-        <span className={`text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-2 sm:px-2.5 py-0.5 rounded-full border flex-shrink-0 ml-2 ${card.badgeColor}`}>
+        <span className="text-[9px] sm:text-[10px] font-mono font-medium tracking-wider px-2 sm:px-2.5 py-0.5 rounded-full border border-white/10 bg-white/[0.04] text-white/60 flex-shrink-0 ml-2">
           {card.language}
         </span>
       </div>
@@ -124,7 +115,7 @@ export const MarqueeSection: React.FC = () => {
       <div className="space-y-1 sm:space-y-1.5 leading-relaxed overflow-hidden select-none">
         {card.codeLines.map((line) => (
           <div key={line.num} className="flex items-center gap-2 sm:gap-3">
-            <span className="text-[#D7E2EA]/30 text-[10px] sm:text-[11px] w-3.5 sm:w-4 text-right flex-shrink-0 select-none">
+            <span className="text-white/30 text-[10px] sm:text-[11px] w-3.5 sm:w-4 text-right flex-shrink-0 select-none">
               {line.num}
             </span>
             <div className="truncate">
@@ -141,27 +132,27 @@ export const MarqueeSection: React.FC = () => {
   );
 
   return (
-    <section className="bg-[#0C0C0C] pt-20 sm:pt-32 pb-14 overflow-hidden border-t border-[#D7E2EA]/10 relative">
+    <section className="bg-[#0C0C0C] pt-16 sm:pt-24 pb-14 overflow-hidden border-t border-white/10 relative">
       {/* Editorial Header Label */}
       <div className="text-center mb-6 sm:mb-8">
-        <span className="inline-block px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#151515] border border-[#D7E2EA]/15 text-[#B600A8] text-[10px] sm:text-xs font-mono uppercase tracking-widest font-bold">
+        <span className="inline-block px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-white/60 text-[10px] sm:text-xs font-mono uppercase tracking-widest font-semibold">
           SYSTEMS / CODE / ARCHITECTURE
         </span>
       </div>
 
       {/* Smooth Side Gradient Vignettes */}
-      <div className="absolute left-0 top-20 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[#0C0C0C] to-transparent z-10 pointer-events-none"></div>
-      <div className="absolute right-0 top-20 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-[#0C0C0C] to-transparent z-10 pointer-events-none"></div>
+      <div className="absolute left-0 top-16 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[#0C0C0C] to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-16 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-[#0C0C0C] to-transparent z-10 pointer-events-none" />
 
       <div className="flex flex-col gap-3.5 sm:gap-4 overflow-hidden w-full">
-        {/* Row 1: Smooth Continuous Leftward Stream - Starts at 0% */}
+        {/* Row 1: Smooth Continuous Leftward Stream */}
         <div className="overflow-hidden w-full">
           <div className="animate-code-stream-left flex gap-3.5 sm:gap-4">
             {row1Cards.map((card, idx) => renderCodeCard(card, idx))}
           </div>
         </div>
 
-        {/* Row 2: Smooth Continuous Rightward Stream - Starts at -50% to guarantee zero initial gap */}
+        {/* Row 2: Smooth Continuous Rightward Stream */}
         <div className="overflow-hidden w-full">
           <div className="animate-code-stream-right flex gap-3.5 sm:gap-4">
             {row2Cards.map((card, idx) => renderCodeCard(card, idx))}

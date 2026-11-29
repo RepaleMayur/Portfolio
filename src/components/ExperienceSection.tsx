@@ -78,22 +78,16 @@ export const ExperienceSection: React.FC = () => {
             <FadeIn key={exp.company} delay={Math.min(idx * 0.04, 0.1)} y={15}>
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start border-b border-black/15 pb-8 sm:pb-12">
 
-                {/* WHEN — Timeline Badge */}
-                <div className="md:col-span-4 flex flex-col items-start gap-1">
-                  <span className="font-mono text-[10px] text-black/40 uppercase tracking-widest font-bold">
-                    WHEN
-                  </span>
+                {/* Timeline Badge */}
+                <div className="md:col-span-4 flex flex-col items-start">
                   <div className="inline-flex items-center px-3 py-1 rounded-md bg-black/10 border border-black/10 font-mono text-xs sm:text-sm font-bold text-black uppercase tracking-widest">
                     {exp.period}
                   </div>
                 </div>
 
-                {/* ROLE, COMPANY, WHAT I DID */}
+                {/* Role, Company, Responsibilities */}
                 <div className="md:col-span-8">
                   <div className="mb-4">
-                    <span className="font-mono text-[10px] text-black/40 uppercase tracking-widest font-bold block mb-0.5">
-                      ROLE & COMPANY
-                    </span>
                     <h3 className="font-black text-2xl sm:text-4xl md:text-5xl uppercase tracking-tight text-[#0C0C0C] leading-tight">
                       {exp.role}
                     </h3>
@@ -102,11 +96,8 @@ export const ExperienceSection: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* WHAT I DID */}
+                  {/* Responsibilities */}
                   <div className="mt-5 pt-4 border-t border-black/10">
-                    <span className="font-mono text-[10px] text-black/40 uppercase tracking-widest font-bold block mb-2">
-                      WHAT I DID
-                    </span>
                     <div className="space-y-2.5 max-w-2xl">
                       {exp.responsibilities.map((resp, rIdx) => (
                         <div key={rIdx} className="font-mono text-xs sm:text-sm uppercase tracking-wider text-black/80 flex items-start gap-2.5">
@@ -124,7 +115,7 @@ export const ExperienceSection: React.FC = () => {
         </div>
 
         {/* Accurate Impact Statistics Section */}
-        <FadeIn delay={0.3} y={40}>
+        <FadeIn delay={0.05} y={15}>
           <div className="pt-6 sm:pt-10 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 text-left">
             <div>
               <span className="font-black text-4xl sm:text-6xl md:text-7xl text-[#0C0C0C] tracking-tighter block leading-none">

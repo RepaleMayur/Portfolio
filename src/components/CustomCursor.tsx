@@ -41,7 +41,7 @@ export const CustomCursor: React.FC = () => {
         setCursorText(text);
         setIsHovered(true);
       } else if (linkTarget) {
-        setCursorText('OPEN ↗');
+        setCursorText('');
         setIsHovered(true);
       } else {
         setCursorText('');
@@ -67,12 +67,16 @@ export const CustomCursor: React.FC = () => {
         top: position.y,
       }}
       animate={{
-        backgroundColor: isHovered ? '#FFFFFF' : 'rgba(255, 255, 255, 0.85)',
+        backgroundColor: isHovered 
+          ? (cursorText ? '#FFFFFF' : 'rgba(255, 255, 255, 0.25)') 
+          : 'rgba(255, 255, 255, 0.9)',
+        border: isHovered && !cursorText ? '1px solid rgba(255, 255, 255, 0.6)' : 'none',
         color: '#09090B',
-        height: isHovered ? 32 : 14,
-        paddingLeft: isHovered ? 16 : 0,
-        paddingRight: isHovered ? 16 : 0,
-        boxShadow: isHovered ? '0 12px 30px rgba(0,0,0,0.5)' : '0 0 10px rgba(255,255,255,0.3)',
+        width: cursorText ? 'auto' : (isHovered ? 28 : 10),
+        height: isHovered ? (cursorText ? 32 : 28) : 10,
+        paddingLeft: cursorText ? 16 : 0,
+        paddingRight: cursorText ? 16 : 0,
+        boxShadow: isHovered ? '0 8px 24px rgba(0,0,0,0.3)' : '0 0 8px rgba(255,255,255,0.4)',
       }}
       transition={{
         type: 'spring',

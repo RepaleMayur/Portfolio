@@ -224,7 +224,7 @@ Bio: ${PERSONAL_INFO.fullBio}`
 
     case 'skills':
       const formattedSkills = TECH_STACK.map(
-        s => `  [${s.category}] ${s.name.padEnd(25)} | Proficiency: ${s.proficiency}% | ${s.status}`
+        s => `  [${s.category}] ${s.name.padEnd(25)} | ${s.level} | ${s.status}`
       ).join('\n');
       return {
         type: 'success',

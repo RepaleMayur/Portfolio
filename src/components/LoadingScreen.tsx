@@ -29,16 +29,6 @@ const INDIAN_GREETINGS: IndianGreeting[] = [
     isCursivePath: true
   },
   {
-    id: 'hi',
-    language: 'Hindi',
-    nativeName: 'हिन्दी',
-    greeting: 'नमस्ते',
-    subtext: 'Namaste',
-    accentColor: '#F59E0B',
-    glowGradient: 'radial-gradient(ellipse at center, rgba(245, 158, 11, 0.22) 0%, rgba(236, 72, 153, 0.08) 35%, transparent 70%)',
-    fontSizeClass: 'text-5xl sm:text-7xl md:text-8xl'
-  },
-  {
     id: 'mr',
     language: 'Marathi',
     nativeName: 'मराठी',
@@ -49,75 +39,85 @@ const INDIAN_GREETINGS: IndianGreeting[] = [
     fontSizeClass: 'text-5xl sm:text-7xl md:text-8xl'
   },
   {
-    id: 'gu',
-    language: 'Gujarati',
-    nativeName: 'ગુજરાતી',
-    greeting: 'નમસ્તે',
-    subtext: 'Namaste · Gujarat',
-    accentColor: '#10B981',
-    glowGradient: 'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.22) 0%, rgba(59, 130, 246, 0.08) 35%, transparent 70%)',
+    id: 'hi',
+    language: 'Hindi',
+    nativeName: 'हिन्दी',
+    greeting: 'नमस्ते',
+    subtext: 'Namaste',
+    accentColor: '#F59E0B',
+    glowGradient: 'radial-gradient(ellipse at center, rgba(245, 158, 11, 0.22) 0%, rgba(236, 72, 153, 0.08) 35%, transparent 70%)',
     fontSizeClass: 'text-5xl sm:text-7xl md:text-8xl'
-  },
-  {
-    id: 'ta',
-    language: 'Tamil',
-    nativeName: 'தமிழ்',
-    greeting: 'வணக்கம்',
-    subtext: 'Vanakkam · Tamil Nadu',
-    accentColor: '#F97316',
-    glowGradient: 'radial-gradient(ellipse at center, rgba(249, 115, 22, 0.22) 0%, rgba(234, 179, 8, 0.08) 35%, transparent 70%)',
-    fontSizeClass: 'text-4xl sm:text-6xl md:text-7xl'
-  },
-  {
-    id: 'te',
-    language: 'Telugu',
-    nativeName: 'తెలుగు',
-    greeting: 'నమస్కారం',
-    subtext: 'Namaskaram · Andhra & Telangana',
-    accentColor: '#3B82F6',
-    glowGradient: 'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.22) 0%, rgba(147, 51, 234, 0.08) 35%, transparent 70%)',
-    fontSizeClass: 'text-4xl sm:text-6xl md:text-7xl'
-  },
-  {
-    id: 'bn',
-    language: 'Bengali',
-    nativeName: 'বাংলা',
-    greeting: 'নমস্কার',
-    subtext: 'Nomoshkar · West Bengal',
-    accentColor: '#06B6D4',
-    glowGradient: 'radial-gradient(ellipse at center, rgba(6, 182, 212, 0.22) 0%, rgba(59, 130, 246, 0.08) 35%, transparent 70%)',
-    fontSizeClass: 'text-5xl sm:text-7xl md:text-8xl'
-  },
-  {
-    id: 'kn',
-    language: 'Kannada',
-    nativeName: 'ಕನ್ನಡ',
-    greeting: 'ನಮಸ್ಕಾರ',
-    subtext: 'Namaskara · Karnataka',
-    accentColor: '#EAB308',
-    glowGradient: 'radial-gradient(ellipse at center, rgba(234, 179, 8, 0.22) 0%, rgba(249, 115, 22, 0.08) 35%, transparent 70%)',
-    fontSizeClass: 'text-4xl sm:text-6xl md:text-7xl'
-  },
-  {
-    id: 'ml',
-    language: 'Malayalam',
-    nativeName: 'മലയാളം',
-    greeting: 'നമസ്കാരം',
-    subtext: 'Namaskaram · Kerala',
-    accentColor: '#14B8A6',
-    glowGradient: 'radial-gradient(ellipse at center, rgba(20, 184, 166, 0.22) 0%, rgba(16, 185, 129, 0.08) 35%, transparent 70%)',
-    fontSizeClass: 'text-4xl sm:text-6xl md:text-7xl'
-  },
-  {
-    id: 'pa',
-    language: 'Punjabi',
-    nativeName: 'ਪੰਜਾਬੀ',
-    greeting: 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ',
-    subtext: 'Sat Sri Akal · Punjab',
-    accentColor: '#8B5CF6',
-    glowGradient: 'radial-gradient(ellipse at center, rgba(139, 92, 246, 0.22) 0%, rgba(236, 72, 153, 0.08) 35%, transparent 70%)',
-    fontSizeClass: 'text-3xl sm:text-5xl md:text-6xl'
   }
+  // {
+  //   id: 'gu',
+  //   language: 'Gujarati',
+  //   nativeName: 'ગુજરાતી',
+  //   greeting: 'નમસ્તે',
+  //   subtext: 'Namaste · Gujarat',
+  //   accentColor: '#10B981',
+  //   glowGradient: 'radial-gradient(ellipse at center, rgba(16, 185, 129, 0.22) 0%, rgba(59, 130, 246, 0.08) 35%, transparent 70%)',
+  //   fontSizeClass: 'text-5xl sm:text-7xl md:text-8xl'
+  // },
+  // {
+  //   id: 'ta',
+  //   language: 'Tamil',
+  //   nativeName: 'தமிழ்',
+  //   greeting: 'வணக்கம்',
+  //   subtext: 'Vanakkam · Tamil Nadu',
+  //   accentColor: '#F97316',
+  //   glowGradient: 'radial-gradient(ellipse at center, rgba(249, 115, 22, 0.22) 0%, rgba(234, 179, 8, 0.08) 35%, transparent 70%)',
+  //   fontSizeClass: 'text-4xl sm:text-6xl md:text-7xl'
+  // },
+  // {
+  //   id: 'te',
+  //   language: 'Telugu',
+  //   nativeName: 'తెలుగు',
+  //   greeting: 'నమస్కారం',
+  //   subtext: 'Namaskaram · Andhra & Telangana',
+  //   accentColor: '#3B82F6',
+  //   glowGradient: 'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.22) 0%, rgba(147, 51, 234, 0.08) 35%, transparent 70%)',
+  //   fontSizeClass: 'text-4xl sm:text-6xl md:text-7xl'
+  // },
+  // {
+  //   id: 'bn',
+  //   language: 'Bengali',
+  //   nativeName: 'বাংলা',
+  //   greeting: 'নমস্কার',
+  //   subtext: 'Nomoshkar · West Bengal',
+  //   accentColor: '#06B6D4',
+  //   glowGradient: 'radial-gradient(ellipse at center, rgba(6, 182, 212, 0.22) 0%, rgba(59, 130, 246, 0.08) 35%, transparent 70%)',
+  //   fontSizeClass: 'text-5xl sm:text-7xl md:text-8xl'
+  // },
+  // {
+  //   id: 'kn',
+  //   language: 'Kannada',
+  //   nativeName: 'ಕನ್ನಡ',
+  //   greeting: 'ನಮಸ್ಕಾರ',
+  //   subtext: 'Namaskara · Karnataka',
+  //   accentColor: '#EAB308',
+  //   glowGradient: 'radial-gradient(ellipse at center, rgba(234, 179, 8, 0.22) 0%, rgba(249, 115, 22, 0.08) 35%, transparent 70%)',
+  //   fontSizeClass: 'text-4xl sm:text-6xl md:text-7xl'
+  // },
+  // {
+  //   id: 'ml',
+  //   language: 'Malayalam',
+  //   nativeName: 'മലയാളം',
+  //   greeting: 'നമസ്കാരം',
+  //   subtext: 'Namaskaram · Kerala',
+  //   accentColor: '#14B8A6',
+  //   glowGradient: 'radial-gradient(ellipse at center, rgba(20, 184, 166, 0.22) 0%, rgba(16, 185, 129, 0.08) 35%, transparent 70%)',
+  //   fontSizeClass: 'text-4xl sm:text-6xl md:text-7xl'
+  // },
+  // {
+  //   id: 'pa',
+  //   language: 'Punjabi',
+  //   nativeName: 'ਪੰਜਾਬੀ',
+  //   greeting: 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ',
+  //   subtext: 'Sat Sri Akal · Punjab',
+  //   accentColor: '#8B5CF6',
+  //   glowGradient: 'radial-gradient(ellipse at center, rgba(139, 92, 246, 0.22) 0%, rgba(236, 72, 153, 0.08) 35%, transparent 70%)',
+  //   fontSizeClass: 'text-3xl sm:text-5xl md:text-6xl'
+  // }
 ];
 
 export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {

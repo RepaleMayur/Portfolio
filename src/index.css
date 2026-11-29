@@ -87,12 +87,18 @@ html.lenis, html.lenis body {
   display: flex;
   width: max-content;
   animation: marquee-stream-left 34s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .animate-code-stream-right {
   display: flex;
   width: max-content;
   animation: marquee-stream-right 34s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -102,8 +108,7 @@ html.lenis, html.lenis body {
   }
 }
 
-/* Offscreen Deferred Rendering (content-visibility optimizes initial page load on Safari & Chrome) */
+/* Safe viewport rendering across Safari iOS and Chromium without content-visibility blank delays */
 .section-deferred {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 700px;
+  contain: layout paint;
 }

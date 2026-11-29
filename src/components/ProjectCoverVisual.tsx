@@ -216,43 +216,43 @@ const AIVoiceVisual: React.FC<{ number: string; title: string }> = () => (
 );
 
 /* =========================================================================
-   03 / HIGHNESS PLATFORM — BUSINESS DATA TELEMETRY
+   03 / HIGHNESS PLATFORM — BUSINESS ARCHITECTURE
    ========================================================================= */
 const HighnessVisual: React.FC<{ number: string; title: string }> = () => (
   <div className="relative w-full h-full p-6 flex flex-col justify-between items-center text-white/80">
     <div className="w-full flex justify-between items-center border-b border-white/10 pb-3">
       <span className="text-[10px] sm:text-xs text-purple-400 tracking-widest font-bold font-mono">
-        03 // BUSINESS MANAGEMENT TELEMETRY
+        03 // BUSINESS MANAGEMENT ARCHITECTURE
       </span>
       <span className="text-[10px] text-white/40 tracking-widest hidden sm:inline font-mono">
-        REACT + PHP + MYSQL DASHBOARD
+        REACT + PHP + MYSQL ENTERPRISE WORKFLOW
       </span>
     </div>
 
-    {/* Abstract Geometric Data Telemetry Panel */}
+    {/* Architectural Specifications Grid */}
     <div className="relative w-full max-w-lg my-auto py-2 grid grid-cols-3 gap-3">
       <div className="bg-[#12101D] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
-        <span className="text-[9px] text-white/50 tracking-widest font-mono">INVENTORY UNITS</span>
-        <span className="text-lg sm:text-2xl font-bold text-white mt-1">24,890</span>
-        <span className="text-[9px] text-emerald-400 mt-1 font-mono">↑ +14.2% SYNC</span>
+        <span className="text-[9px] text-white/50 tracking-widest font-mono">DATABASE</span>
+        <span className="text-base sm:text-lg font-bold text-white mt-1">PARTITIONED</span>
+        <span className="text-[9px] text-emerald-400 mt-1 font-mono">MYSQL 8 SCHEMAS</span>
       </div>
 
       <div className="bg-[#12101D] border border-purple-500/30 rounded-xl p-3.5 flex flex-col justify-between">
-        <span className="text-[9px] text-purple-300 tracking-widest font-mono">CLIENT REQUESTS</span>
-        <span className="text-lg sm:text-2xl font-bold text-purple-300 mt-1">50,000</span>
-        <span className="text-[9px] text-purple-400 mt-1 font-mono">LATENCY &lt;30MS</span>
+        <span className="text-[9px] text-purple-300 tracking-widest font-mono">SECURITY</span>
+        <span className="text-base sm:text-lg font-bold text-purple-300 mt-1">RBAC ROLES</span>
+        <span className="text-[9px] text-purple-400 mt-1 font-mono">SESSION AUTH</span>
       </div>
 
       <div className="bg-[#12101D] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
-        <span className="text-[9px] text-white/50 tracking-widest font-mono">SYSTEM UPTIME</span>
-        <span className="text-lg sm:text-2xl font-bold text-white mt-1">99.99%</span>
-        <span className="text-[9px] text-emerald-400 mt-1 font-mono">SLA VERIFIED</span>
+        <span className="text-[9px] text-white/50 tracking-widest font-mono">SERVICES</span>
+        <span className="text-base sm:text-lg font-bold text-white mt-1">REST API</span>
+        <span className="text-[9px] text-emerald-400 mt-1 font-mono">INDEXED QUERIES</span>
       </div>
     </div>
 
     <div className="w-full flex justify-between items-center text-[10px] text-white/40 pt-3 border-t border-white/5 font-mono">
-      <span>DATABASE: MYSQL PARTITIONED</span>
-      <span className="text-purple-400 font-bold">BUSINESS PLATFORM ACTIVE</span>
+      <span>DATABASE: MYSQL 8 PARTITIONED</span>
+      <span className="text-purple-400 font-bold">PRODUCTION SYSTEM ACTIVE</span>
     </div>
   </div>
 );

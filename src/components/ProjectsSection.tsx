@@ -116,7 +116,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onViewAllProje
         </div>
 
         {/* VIEW ALL PROJECTS CTA */}
-        <FadeIn delay={0.3} y={30} className="mt-24 pt-16 border-t border-white/10 text-center">
+        <FadeIn delay={0.05} y={15} className="mt-24 pt-16 border-t border-white/10 text-center">
           <button
             onClick={() => {
               if (onViewAllProjects) {
@@ -125,7 +125,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onViewAllProje
                 window.location.hash = '#all-projects';
               }
             }}
-            data-cursor="ALL PROJECTS"
             className="group relative inline-flex items-center gap-3 font-mono text-xs sm:text-sm uppercase tracking-widest text-white hover:text-purple-300 px-8 sm:px-12 py-5 rounded-full border border-white/20 hover:border-purple-500/50 bg-white/5 hover:bg-purple-950/30 transition-all duration-300 shadow-2xl hover:scale-[1.02] cursor-pointer"
           >
             <span className="font-bold">VIEW ALL PROJECTS ↗</span>

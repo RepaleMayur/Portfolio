@@ -36,7 +36,7 @@ export const HeroSection: React.FC = () => {
           FULL STACK ENGINEER · AI · AUTOMATION
         </div>
         <div className="font-mono text-[10px] sm:text-sm uppercase tracking-widest text-white/50">
-          EST. 2026
+          MUMBAI, INDIA · 4+ YEARS EXP
         </div>
       </motion.div>
 

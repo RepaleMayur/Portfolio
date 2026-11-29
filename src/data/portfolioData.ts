@@ -18,7 +18,7 @@ export interface Project {
 export interface TechItem {
   name: string;
   category: 'Backend & Core' | 'Frontend & UI' | 'Cloud & Systems' | 'Databases & AI';
-  proficiency: number;
+  level: string;
   iconName: string;
   description: string;
   status: string;
@@ -44,7 +44,7 @@ export const PERSONAL_INFO = {
   location: 'Mumbai, India',
   timezone: 'GMT +5:30',
   availability: 'Available for Full Stack & AI Engineering Roles',
-  statusTag: '🟢 Building Production Systems',
+  statusTag: 'Building Production Systems · Open to Roles',
   email: 'mayurrepale55@gmail.com',
   github: 'https://github.com/RepaleMayur',
   linkedin: 'https://linkedin.com/in/mayurrepale',
@@ -59,18 +59,18 @@ export const PERSONAL_INFO = {
 
 export const TECH_STACK: TechItem[] = [
   // Backend & Core
-  { name: 'Python / FastAPI', category: 'Backend & Core', proficiency: 96, iconName: 'Terminal', description: 'Async microservices, Pydantic schemas, Dependency injection, High concurrency.', status: 'Primary Stack' },
-  { name: 'Node.js / JavaScript', category: 'Backend & Core', proficiency: 94, iconName: 'Code', description: 'Event-driven architectures, Express/Nest.js, RESTful APIs.', status: 'Primary Stack' },
-  { name: 'PostgreSQL & MySQL', category: 'Databases & AI', proficiency: 94, iconName: 'Database', description: 'Complex index optimization, query tuning, relational architecture.', status: 'Primary Stack' },
+  { name: 'Python / FastAPI', category: 'Backend & Core', level: 'Core Production (4+ Yrs)', iconName: 'Terminal', description: 'Async microservices, Pydantic schemas, Dependency injection, High concurrency.', status: 'Primary Stack' },
+  { name: 'Node.js / JavaScript', category: 'Backend & Core', level: 'Production Core', iconName: 'Code', description: 'Event-driven architectures, Express/Nest.js, RESTful APIs.', status: 'Primary Stack' },
+  { name: 'PostgreSQL & MySQL', category: 'Databases & AI', level: 'Production Core', iconName: 'Database', description: 'Complex index optimization, query tuning, relational architecture.', status: 'Primary Stack' },
 
   // Frontend & UI
-  { name: 'React.js', category: 'Frontend & UI', proficiency: 95, iconName: 'Layout', description: 'Custom hooks, component state architecture, performance tuning.', status: 'Primary Stack' },
-  { name: 'Tailwind CSS', category: 'Frontend & UI', proficiency: 98, iconName: 'Palette', description: 'Custom design tokens, responsive layouts, micro-animations.', status: 'Supporting Stack' },
+  { name: 'React.js', category: 'Frontend & UI', level: 'Production Core', iconName: 'Layout', description: 'Custom hooks, component state architecture, performance tuning.', status: 'Primary Stack' },
+  { name: 'Tailwind CSS', category: 'Frontend & UI', level: 'Specialized UI', iconName: 'Palette', description: 'Custom design tokens, responsive layouts, micro-animations.', status: 'Supporting Stack' },
 
   // Supporting Technologies
-  { name: 'PHP / CodeIgniter', category: 'Backend & Core', proficiency: 88, iconName: 'Layers', description: 'MVC architecture, RESTful API design, database retrieval.', status: 'Supporting Stack' },
-  { name: 'WordPress & WooCommerce', category: 'Cloud & Systems', proficiency: 90, iconName: 'Cloud', description: 'Custom plugin development, e-commerce engines, payment gateways.', status: 'Supporting Stack' },
-  { name: 'Generative AI & LLMs', category: 'Databases & AI', proficiency: 88, iconName: 'Brain', description: 'Groq API, Whisper, Edge-TTS, speech recognition and synthesis.', status: 'Active Development' }
+  { name: 'PHP / CodeIgniter', category: 'Backend & Core', level: 'Production Advanced', iconName: 'Layers', description: 'MVC architecture, RESTful API design, database retrieval.', status: 'Supporting Stack' },
+  { name: 'WordPress & WooCommerce', category: 'Cloud & Systems', level: 'Production Advanced', iconName: 'Cloud', description: 'Custom plugin development, e-commerce engines, payment gateways.', status: 'Supporting Stack' },
+  { name: 'Generative AI & LLMs', category: 'Databases & AI', level: 'Active Integration', iconName: 'Brain', description: 'Groq API, Whisper, Edge-TTS, speech recognition and synthesis.', status: 'Active Development' }
 ];
 
 export interface CaseStudy {
