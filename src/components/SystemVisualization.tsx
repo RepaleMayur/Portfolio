@@ -51,9 +51,8 @@ export const SystemVisualization: React.FC = () => {
             y1={center.y}
             x2={topNode.x}
             y2={topNode.y}
-            stroke={isHovered ? 'rgba(182, 0, 168, 0.4)' : 'rgba(255, 255, 255, 0.15)'}
-            strokeWidth="1.5"
-            strokeDasharray="3 3"
+            stroke={isHovered ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.12)'}
+            strokeWidth="1"
             initial={isMobile ? false : { pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: true, margin: '250px' }}
@@ -64,9 +63,8 @@ export const SystemVisualization: React.FC = () => {
             y1={center.y}
             x2={rightNode.x}
             y2={rightNode.y}
-            stroke={isHovered ? 'rgba(182, 0, 168, 0.4)' : 'rgba(255, 255, 255, 0.15)'}
-            strokeWidth="1.5"
-            strokeDasharray="3 3"
+            stroke={isHovered ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.12)'}
+            strokeWidth="1"
             initial={isMobile ? false : { pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: true, margin: '250px' }}
@@ -77,9 +75,8 @@ export const SystemVisualization: React.FC = () => {
             y1={center.y}
             x2={bottomNode.x}
             y2={bottomNode.y}
-            stroke={isHovered ? 'rgba(182, 0, 168, 0.4)' : 'rgba(255, 255, 255, 0.15)'}
-            strokeWidth="1.5"
-            strokeDasharray="3 3"
+            stroke={isHovered ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.12)'}
+            strokeWidth="1"
             initial={isMobile ? false : { pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: true, margin: '250px' }}
@@ -90,9 +87,8 @@ export const SystemVisualization: React.FC = () => {
             y1={center.y}
             x2={leftNode.x}
             y2={leftNode.y}
-            stroke={isHovered ? 'rgba(182, 0, 168, 0.4)' : 'rgba(255, 255, 255, 0.15)'}
-            strokeWidth="1.5"
-            strokeDasharray="3 3"
+            stroke={isHovered ? 'rgba(255, 255, 255, 0.35)' : 'rgba(255, 255, 255, 0.12)'}
+            strokeWidth="1"
             initial={isMobile ? false : { pathLength: 0, opacity: 0 }}
             whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: true, margin: '250px' }}

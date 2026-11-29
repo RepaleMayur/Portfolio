@@ -39,7 +39,6 @@ export const ContactSection: React.FC = () => {
             <FadeIn delay={0.15} y={15} className="mt-6">
               <a
                 href="mailto:mayurrepale55@gmail.com"
-                data-cursor="OPEN ↗"
                 className="inline-flex items-center gap-3 font-black text-[9vw] sm:text-[7.5vw] lg:text-[5vw] uppercase tracking-tighter leading-none text-[#B600A8] hover:text-white transition-colors"
               >
                 <span>LET&apos;S TALK</span>
@@ -64,7 +63,6 @@ export const ContactSection: React.FC = () => {
               <span className="text-white/40 block mb-2 font-bold">EMAIL</span>
               <a
                 href="mailto:mayurrepale55@gmail.com"
-                data-cursor="COPY"
                 className="text-white hover:text-[#B600A8] transition-colors font-bold block break-all text-[11px] sm:text-sm"
               >
                 mayurrepale55@gmail.com
@@ -75,7 +73,6 @@ export const ContactSection: React.FC = () => {
               <span className="text-white/40 block mb-2 font-bold">PHONE</span>
               <a
                 href="tel:+919834486575"
-                data-cursor="CALL"
                 className="text-white hover:text-[#B600A8] transition-colors font-bold block"
               >
                 +91 98344 86575
@@ -88,7 +85,6 @@ export const ContactSection: React.FC = () => {
                 href="https://www.linkedin.com/in/mayur-repale-969683225"
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cursor="OPEN ↗"
                 className="text-white hover:text-[#B600A8] transition-colors font-bold inline-flex items-center gap-1"
               >
                 <span>LINKEDIN</span>
@@ -102,7 +98,6 @@ export const ContactSection: React.FC = () => {
                 href="https://github.com/RepaleMayur"
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cursor="OPEN ↗"
                 className="text-white hover:text-[#B600A8] transition-colors font-bold inline-flex items-center gap-1"
               >
                 <span>GITHUB</span>

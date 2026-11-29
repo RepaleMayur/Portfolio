@@ -57,7 +57,6 @@ export const ServicesSection: React.FC = () => {
               )}
               <FadeIn delay={Math.min(idx * 0.02, 0.08)} y={10}>
                 <div
-                  data-cursor="STACK"
                   className={`group py-5 sm:py-7 border-t border-black/15 flex flex-col sm:flex-row justify-between items-start sm:items-center cursor-pointer transition-all duration-300 hover:px-4 ${
                     skill.isCore ? 'bg-black/[0.02] hover:bg-black/5' : 'hover:bg-black/5'
                   }`}

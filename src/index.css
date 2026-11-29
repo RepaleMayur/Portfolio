@@ -12,6 +12,23 @@
 html {
   scroll-behavior: auto; /* Let Lenis control all scrolling */
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Charles Polish: Balanced headlines, pretty body rag, tabular numerals */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' on, 'zero' on;
 }
 
 body, #root {

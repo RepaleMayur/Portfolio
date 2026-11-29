@@ -67,17 +67,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
         </a>
 
         {/* Right: Studio Links with Pixel-Perfect Vertical Roll Hover Effect */}
-        <div className="flex items-center gap-3 sm:gap-8 md:gap-10 font-mono text-[11px] sm:text-xs uppercase tracking-widest">
+        <div className="flex items-center gap-2 sm:gap-6 md:gap-8 font-mono text-[11px] sm:text-xs uppercase tracking-widest">
           <button
             onClick={() => scrollToSection('projects')}
-            data-cursor="WORK"
-            className="group relative h-6 overflow-hidden inline-block align-middle bg-transparent border-0 cursor-pointer"
+            className="group relative h-9 px-2 overflow-hidden inline-flex items-center align-middle bg-transparent border-0 cursor-pointer active:scale-95 transition-transform"
           >
             <div className="flex flex-col transition-transform duration-300 ease-out group-hover:-translate-y-1/2">
-              <span className="h-6 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
+              <span className="h-9 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
                 WORK
               </span>
-              <span className="h-6 flex items-center leading-none text-white font-bold whitespace-nowrap">
+              <span className="h-9 flex items-center leading-none text-white font-bold whitespace-nowrap">
                 VIEW WORK ↗
               </span>
             </div>
@@ -85,14 +84,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
 
           <button
             onClick={() => scrollToSection('about')}
-            data-cursor="ABOUT"
-            className="group relative h-6 overflow-hidden hidden sm:inline-block align-middle bg-transparent border-0 cursor-pointer"
+            className="group relative h-9 px-2 overflow-hidden hidden sm:inline-flex items-center align-middle bg-transparent border-0 cursor-pointer active:scale-95 transition-transform"
           >
             <div className="flex flex-col transition-transform duration-300 ease-out group-hover:-translate-y-1/2">
-              <span className="h-6 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
+              <span className="h-9 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
                 ABOUT
               </span>
-              <span className="h-6 flex items-center leading-none text-white font-bold whitespace-nowrap">
+              <span className="h-9 flex items-center leading-none text-white font-bold whitespace-nowrap">
                 KNOW ME ↗
               </span>
             </div>
@@ -100,14 +98,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
 
           <button
             onClick={() => scrollToSection('experience')}
-            data-cursor="CAREER"
-            className="group relative h-6 overflow-hidden hidden md:inline-block align-middle bg-transparent border-0 cursor-pointer"
+            className="group relative h-9 px-2 overflow-hidden hidden md:inline-flex items-center align-middle bg-transparent border-0 cursor-pointer active:scale-95 transition-transform"
           >
             <div className="flex flex-col transition-transform duration-300 ease-out group-hover:-translate-y-1/2">
-              <span className="h-6 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
+              <span className="h-9 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
                 EXPERIENCE
               </span>
-              <span className="h-6 flex items-center leading-none text-white font-bold whitespace-nowrap">
+              <span className="h-9 flex items-center leading-none text-white font-bold whitespace-nowrap">
                 TIMELINE ↗
               </span>
             </div>
@@ -115,14 +112,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
 
           <button
             onClick={() => scrollToSection('contact')}
-            data-cursor="HIRE"
-            className="group relative h-6 overflow-hidden inline-block align-middle bg-transparent border-0 cursor-pointer"
+            className="group relative h-9 px-2 overflow-hidden inline-flex items-center align-middle bg-transparent border-0 cursor-pointer active:scale-95 transition-transform"
           >
             <div className="flex flex-col transition-transform duration-300 ease-out group-hover:-translate-y-1/2">
-              <span className="h-6 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
+              <span className="h-9 flex items-center leading-none text-white/70 group-hover:text-white transition-colors">
                 CONTACT
               </span>
-              <span className="h-6 flex items-center leading-none text-white font-bold whitespace-nowrap">
+              <span className="h-9 flex items-center leading-none text-white font-bold whitespace-nowrap">
                 LET&apos;S TALK ↗
               </span>
             </div>
@@ -137,11 +133,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
                 window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
               }
             }}
-            data-cursor="SEARCH"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 hover:bg-white/15 text-white/70 hover:text-white text-[10px] font-mono transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-md bg-white/5 border border-white/10 hover:bg-white/15 text-white/70 hover:text-white text-[10px] font-mono transition-all cursor-pointer active:scale-95"
             title="Search projects & actions (Ctrl+K)"
           >
-            <Search className="w-3 h-3 text-purple-400" />
+            <Search className="w-3.5 h-3.5 text-purple-400" />
             <span>⌘K</span>
           </button>
         </div>

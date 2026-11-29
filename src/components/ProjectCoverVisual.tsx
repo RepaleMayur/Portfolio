@@ -95,9 +95,7 @@ const RRIMSVisual: React.FC<{ number: string; title: string }> = () => (
         <path
           d="M 50,50 L 150,50 L 250,50 L 350,50 L 450,50"
           stroke="url(#rrimsFlowGrad)"
-          strokeWidth="2"
-          strokeDasharray="6 4"
-          className="animate-pulse"
+          strokeWidth="1.5"
         />
       </svg>
 
@@ -126,7 +124,7 @@ const RRIMSVisual: React.FC<{ number: string; title: string }> = () => (
       {/* 3. INTERVIEW */}
       <div className="relative z-10 flex flex-col items-center gap-1.5 group-hover:scale-110 transition-transform">
         <div className="relative w-9 h-9 sm:w-13 sm:h-13 rounded-full bg-purple-950/80 border-2 border-purple-500 flex items-center justify-center shadow-2xl">
-          <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping absolute" />
+          <span className="w-4 h-4 rounded-full bg-purple-500/25 absolute" />
           <span className="w-2 h-2 rounded-full bg-purple-300 relative z-10" />
         </div>
         <span className="text-[9px] sm:text-[11px] text-white font-mono font-bold tracking-widest">INTERVIEW</span>
@@ -354,9 +352,9 @@ const MIPLStoreLocatorVisual: React.FC<{ number: string; title: string }> = () =
     </div>
 
     <div className="relative w-full max-w-md my-auto py-2 flex items-center justify-center gap-4">
-      <div className="relative w-16 h-16 rounded-full border-2 border-purple-500/40 flex items-center justify-center bg-purple-950/30">
-        <span className="w-4 h-4 rounded-full bg-purple-400 animate-ping absolute" />
-        <span className="w-3 h-3 rounded-full bg-purple-300 relative z-10" />
+      <div className="relative w-16 h-16 rounded-full border border-purple-500/40 flex items-center justify-center bg-purple-950/30">
+        <span className="w-6 h-6 rounded-full border border-purple-400/40 absolute" />
+        <span className="w-2.5 h-2.5 rounded-full bg-purple-300 relative z-10" />
       </div>
       <div className="flex flex-col text-xs space-y-1 font-mono">
         <span className="text-white font-bold">GOOGLE MAPS GEOCODING API</span>
