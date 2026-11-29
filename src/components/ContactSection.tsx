@@ -4,11 +4,11 @@ import { FadeIn } from './FadeIn';
 import { ArrowUpRight } from 'lucide-react';
 
 const QUESTIONS = [
-  'HAVE A PROJECT IN MIND?',
-  'NEED A SCALABLE API?',
-  'NEED PRODUCTION AI?',
-  'NEED REAL-TIME SYSTEMS?',
-  'NEED CLEAN ARCHITECTURE?',
+  'HAVE A PROJECT?',
+  'NEED A FAST API?',
+  'NEED AI SYSTEMS?',
+  'NEED FULL STACK?',
+  'NEED CLEAN CODE?',
 ];
 
 export const ContactSection: React.FC = () => {
@@ -607,7 +607,7 @@ export const ContactSection: React.FC = () => {
             ref={questionWrapperRef}
             className="absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[14vh] sm:pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-[#A1A1AA] will-change-[clip-path]"
             style={{
-              fontSize: 'calc(clamp(42px, 11.5vw, 168px) * var(--pd-shrink, 1))',
+              fontSize: 'calc(clamp(54px, 14vw, 168px) * var(--pd-shrink, 1))',
             }}
           >
             <span ref={questionTextRef} className="block max-w-[9ch] sm:max-w-[11ch]">
@@ -619,11 +619,11 @@ export const ContactSection: React.FC = () => {
             ref={answerWrapperRef}
             className="pd-a absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[14vh] sm:pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-white will-change-[clip-path]"
             style={{
-              fontSize: 'calc(clamp(42px, 11.5vw, 168px) * var(--pd-shrink, 1))',
+              fontSize: 'calc(clamp(54px, 14vw, 168px) * var(--pd-shrink, 1))',
             }}
           >
             <span ref={answerTextRef} className="block max-w-[8ch] sm:max-w-[10ch] text-white">
-              LET&apos;S <span className="text-[#EF53DE]">TALK ↗</span>
+              LET&apos;S <span className="text-[#EF53DE] whitespace-nowrap">TALK ↗</span>
             </span>
           </p>
         </div>
