@@ -405,7 +405,7 @@ export const ContactSection: React.FC = () => {
             Math.max(0.016, (dragHistory[dragHistory.length - 1].t - dragHistory[0].t) / 1000)
           : 0;
       dragState = null;
-      springVel = Math.max(-6.5, Math.min(6.5, releaseVel));
+      springVel = Math.max(-9.5, Math.min(9.5, releaseVel));
     };
 
     grabEl.addEventListener('pointerdown', onPointerDown);
@@ -442,12 +442,12 @@ export const ContactSection: React.FC = () => {
       const shapedWave = Math.tanh(1.65 * Math.sin(phase)) / Math.tanh(1.65);
       const baseAngle = prefersReducedMotion ? 0 : maxAngle * shapedWave;
 
-      // Damped spring solver when dragged or released
+      // Lightly damped spring solver so grab & flick swings smoothly 2-3 times
       if (dragState) {
         displacement = dragState.theta - baseAngle;
         springVel = 0;
       } else {
-        springVel += (-7 * displacement - 1.1 * springVel) * dt;
+        springVel += (-10.5 * displacement - 0.36 * springVel) * dt;
         displacement += springVel * dt;
       }
 
