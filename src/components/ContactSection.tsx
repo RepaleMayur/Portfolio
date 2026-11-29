@@ -377,7 +377,6 @@ export const ContactSection: React.FC = () => {
     let angularVel = 0;
     let prevSign = 1;
     let questionIdx = 0;
-    let hasInitializedAngle = false;
     let isSwinging = false;
     let isSettling = false;
     let dragState: { theta: number } | null = null;
@@ -451,11 +450,6 @@ export const ContactSection: React.FC = () => {
 
       updateLayout(false);
 
-      if (!hasInitializedAngle && maxAngle > 0) {
-        currentAngle = maxAngle;
-        hasInitializedAngle = true;
-      }
-
       const prevAngle = currentAngle;
 
       if (dragState) {
@@ -466,23 +460,23 @@ export const ContactSection: React.FC = () => {
         springVel += (-9.0 * currentAngle - 0.45 * springVel) * dt;
         currentAngle += springVel * dt;
 
-        // Once swing energy decays after ~2-3 oscillations, smoothly settle to rest at +maxAngle
+        // Once swing energy decays after ~2-3 oscillations, smoothly settle to rest at 0 (middle)
         const energy = 0.5 * springVel * springVel + 4.5 * currentAngle * currentAngle;
-        if (energy < 0.09) {
+        if (energy < 0.05) {
           isSwinging = false;
           isSettling = true;
         }
       } else if (isSettling) {
-        const diff = maxAngle - currentAngle;
+        const diff = 0 - currentAngle;
         currentAngle += diff * Math.min(1, 5.5 * dt);
         springVel = 0;
         if (Math.abs(diff) < 0.001) {
-          currentAngle = maxAngle;
+          currentAngle = 0;
           isSettling = false;
         }
       } else {
-        // Stationary at rest (+maxAngle, full LET'S TALK visible)
-        currentAngle = maxAngle;
+        // Stationary at rest in the middle (0)
+        currentAngle = 0;
         springVel = 0;
       }
 
