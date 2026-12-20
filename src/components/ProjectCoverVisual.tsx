@@ -99,9 +99,9 @@ const RRIMSConsole: React.FC<{ number: string; title: string }> = ({ number }) =
       <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
           </div>
           <span className="text-white/30 text-xs ml-1">/</span>
           <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">
@@ -110,8 +110,8 @@ const RRIMSConsole: React.FC<{ number: string; title: string }> = ({ number }) =
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span className="text-[9px] sm:text-[10px] text-emerald-400 font-bold tracking-widest">
+          <span className="w-1.5 h-1.5 rounded-full bg-purple-" />
+          <span className="text-[9px] sm:text-[10px] text-purple- font-bold tracking-widest">
             LIVE // 48MS
           </span>
         </div>
@@ -158,10 +158,10 @@ const RRIMSConsole: React.FC<{ number: string; title: string }> = ({ number }) =
         <div className="md:col-span-7 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between space-y-2">
           <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1.5">
             <span className="flex items-center gap-1.5">
-              <Cpu className="w-3 h-3 text-emerald-400" />
+              <Cpu className="w-3 h-3 text-purple-" />
               <span>GROQ LLAMA-3 70B // SCORING ENGINE</span>
             </span>
-            <span className="text-emerald-400 font-bold">PASS 94/100</span>
+            <span className="text-purple- font-bold">PASS 94/100</span>
           </div>
 
           {/* Live Terminal Lines */}
@@ -176,14 +176,14 @@ const RRIMSConsole: React.FC<{ number: string; title: string }> = ({ number }) =
             </div>
             <div className="flex items-center gap-1 text-white/40">
               <span>[00:17.1]</span>
-              <span className="text-emerald-400">LLaMA Eval: Algorithmic complexity verified. Score 94.</span>
+              <span className="text-purple-">LLaMA Eval: Algorithmic complexity verified. Score 94.</span>
             </div>
           </div>
 
           {/* Progress / Status Bar */}
           <div className="pt-1.5 border-t border-white/5 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="w-2 h-2 rounded-full bg-purple-" />
               <span className="text-[9px] text-white/80 uppercase font-semibold">
                 VERDICT: RECOMMENDED FOR TECHNICAL PANEL
               </span>
@@ -212,9 +212,9 @@ const AIVoiceConsole: React.FC<{ number: string; title: string }> = ({ number })
       <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
           </div>
           <span className="text-white/30 text-xs ml-1">/</span>
           <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">
@@ -223,8 +223,8 @@ const AIVoiceConsole: React.FC<{ number: string; title: string }> = ({ number })
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-          <span className="text-[9px] sm:text-[10px] text-cyan-400 font-bold tracking-widest">
+          <span className="w-1.5 h-1.5 rounded-full bg-purple-" />
+          <span className="text-[9px] sm:text-[10px] text-purple- font-bold tracking-widest">
             SUB-500MS PIPELINE
           </span>
         </div>
@@ -235,14 +235,14 @@ const AIVoiceConsole: React.FC<{ number: string; title: string }> = ({ number })
         {/* Left: Waveform Circular Pulse Radar (5 cols) */}
         <div className="md:col-span-5 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col items-center justify-center relative overflow-hidden">
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-28 h-28 rounded-full border border-cyan-500/20 animate-ping" style={{ animationDuration: '3s' }} />
-            <div className="w-20 h-20 rounded-full border border-cyan-500/40" />
-            <div className="w-12 h-12 rounded-full border border-cyan-400 bg-cyan-950/40" />
+            <div className="w-28 h-28 rounded-full border border-purple-/20 animate-ping" style={{ animationDuration: '3s' }} />
+            <div className="w-20 h-20 rounded-full border border-purple-/40" />
+            <div className="w-12 h-12 rounded-full border border-purple- bg-purple-950/40" />
           </div>
           <div className="relative z-10 text-center space-y-1">
-            <Radio className="w-5 h-5 text-cyan-400 mx-auto" />
+            <Radio className="w-5 h-5 text-purple- mx-auto" />
             <span className="text-[9px] text-white/60 block font-bold">24kHz MONO PCM</span>
-            <span className="text-[8px] text-cyan-300 block">ZERO-BUFFER AUDIO STREAM</span>
+            <span className="text-[8px] text-purple- block">ZERO-BUFFER AUDIO STREAM</span>
           </div>
         </div>
 
@@ -250,15 +250,15 @@ const AIVoiceConsole: React.FC<{ number: string; title: string }> = ({ number })
         <div className="md:col-span-7 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between space-y-2">
           <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1.5">
             <span className="flex items-center gap-1.5">
-              <Activity className="w-3 h-3 text-cyan-400" />
+              <Activity className="w-3 h-3 text-purple-" />
               <span>REAL-TIME STREAM TELEMETRY</span>
             </span>
-            <span className="text-cyan-400 font-bold">420MS END-TO-END</span>
+            <span className="text-purple- font-bold">420MS END-TO-END</span>
           </div>
 
           <div className="space-y-1.5 text-[9px] sm:text-[10px]">
             <div className="p-2 rounded bg-white/[0.03] border border-white/5">
-              <span className="text-cyan-400 text-[8px] block font-bold uppercase">1. WHISPER ASR (190ms)</span>
+              <span className="text-purple- text-[8px] block font-bold uppercase">1. WHISPER ASR (190ms)</span>
               <p className="text-white/80 italic mt-0.5">"Query cluster metrics on gateway node 04."</p>
             </div>
             <div className="p-2 rounded bg-white/[0.03] border border-white/5">
@@ -269,14 +269,14 @@ const AIVoiceConsole: React.FC<{ number: string; title: string }> = ({ number })
 
           <div className="pt-1.5 border-t border-white/5 flex items-center justify-between text-[9px]">
             <span className="text-white/50">3. EDGE-TTS SYNTHESIS (100ms)</span>
-            <span className="text-emerald-400 font-bold">AUDIO DISPATCHED</span>
+            <span className="text-purple- font-bold">AUDIO DISPATCHED</span>
           </div>
         </div>
       </div>
 
       {/* Footer */}
       <div className="flex items-center justify-between text-[9px] text-white/40 border-t border-white/10 pt-2">
-        <span className="text-cyan-400 font-bold">{number} // MIC INGEST → WHISPER V3 → GROQ INFERENCE → EDGE-TTS AUDIO</span>
+        <span className="text-purple- font-bold">{number} // MIC INGEST → WHISPER V3 → GROQ INFERENCE → EDGE-TTS AUDIO</span>
         <span className="hidden sm:inline">STREAMING LOW-LATENCY AUDIO BUS</span>
       </div>
     </div>
@@ -293,9 +293,9 @@ const EmailPDFConsole: React.FC<{ number: string; title: string }> = ({ number }
       <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
           </div>
           <span className="text-white/30 text-xs ml-1">/</span>
           <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">
@@ -304,8 +304,8 @@ const EmailPDFConsole: React.FC<{ number: string; title: string }> = ({ number }
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span className="text-[9px] sm:text-[10px] text-emerald-400 font-bold tracking-widest">
+          <span className="w-1.5 h-1.5 rounded-full bg-purple-" />
+          <span className="text-[9px] sm:text-[10px] text-purple- font-bold tracking-widest">
             OCR 99.8% PRECISION
           </span>
         </div>
@@ -317,17 +317,17 @@ const EmailPDFConsole: React.FC<{ number: string; title: string }> = ({ number }
         <div className="md:col-span-5 rounded-xl border border-white/10 bg-black/40 p-3 relative overflow-hidden flex flex-col justify-between h-44">
           <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1">
             <span className="flex items-center gap-1.5">
-              <FileText className="w-3 h-3 text-emerald-400" />
+              <FileText className="w-3 h-3 text-purple-" />
               <span>INVOICE_BUNDLE_882.PDF</span>
             </span>
-            <span className="text-emerald-400">SCANNING</span>
+            <span className="text-purple-">SCANNING</span>
           </div>
 
           {/* Document Lines & Bounding Box Overlays */}
           <div className="space-y-2 py-1 relative">
             {/* Animated Laser Scan Beam */}
             <div 
-              className="absolute left-0 right-0 h-[2px] bg-emerald-400 shadow-[0_0_12px_#10b981] animate-bounce pointer-events-none"
+              className="absolute left-0 right-0 h-[2px] bg-purple- shadow-[0_0_12px_#a855f7] animate-bounce pointer-events-none"
               style={{ animationDuration: '2.4s' }}
             />
 
@@ -335,19 +335,19 @@ const EmailPDFConsole: React.FC<{ number: string; title: string }> = ({ number }
               <span className="text-white/40">VENDOR:</span>
               <span className="text-white/90 font-bold">ENTERPRISE CLOUD CORP</span>
             </div>
-            <div className="flex items-center justify-between p-1 rounded bg-emerald-950/20 border border-emerald-500/40 text-[9px]">
-              <span className="text-emerald-400">GSTIN / TAX:</span>
-              <span className="text-emerald-300 font-bold">27AAACH7409R1ZZ</span>
+            <div className="flex items-center justify-between p-1 rounded bg-purple-950/20 border border-purple-/40 text-[9px]">
+              <span className="text-purple-">GSTIN / TAX:</span>
+              <span className="text-purple- font-bold">27AAACH7409R1ZZ</span>
             </div>
-            <div className="flex items-center justify-between p-1 rounded bg-emerald-950/20 border border-emerald-500/40 text-[9px]">
-              <span className="text-emerald-400">TOTAL AMOUNT:</span>
-              <span className="text-emerald-300 font-bold">₹1,48,200.00</span>
+            <div className="flex items-center justify-between p-1 rounded bg-purple-950/20 border border-purple-/40 text-[9px]">
+              <span className="text-purple-">TOTAL AMOUNT:</span>
+              <span className="text-purple- font-bold">₹1,48,200.00</span>
             </div>
           </div>
 
           <div className="flex items-center justify-between text-[8px] text-white/40 border-t border-white/5 pt-1">
             <span>OCR: TESSERACT 5.0</span>
-            <span className="text-emerald-400 font-bold">PARSED IN 1.8s</span>
+            <span className="text-purple- font-bold">PARSED IN 1.8s</span>
           </div>
         </div>
 
@@ -355,25 +355,25 @@ const EmailPDFConsole: React.FC<{ number: string; title: string }> = ({ number }
         <div className="md:col-span-7 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between space-y-2">
           <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1.5">
             <span className="flex items-center gap-1.5">
-              <Database className="w-3 h-3 text-emerald-400" />
+              <Database className="w-3 h-3 text-purple-" />
               <span>STRUCTURED RECORD & POSTGRESQL SYNC</span>
             </span>
-            <span className="text-emerald-400 font-bold">200 COMMITTED</span>
+            <span className="text-purple- font-bold">200 COMMITTED</span>
           </div>
 
           {/* JSON Payload View */}
           <div className="p-2.5 rounded bg-black/60 border border-white/5 text-[9px] sm:text-[10px] font-mono text-white/80 space-y-0.5">
             <div className="text-white/40">{"{"}</div>
-            <div className="pl-3"><span className="text-purple-300">"invoice_no"</span>: <span className="text-emerald-300">"INV-2024-8841"</span>,</div>
-            <div className="pl-3"><span className="text-purple-300">"tax_verified"</span>: <span className="text-amber-300">true</span>,</div>
-            <div className="pl-3"><span className="text-purple-300">"total_inr"</span>: <span className="text-emerald-300">148200.00</span>,</div>
+            <div className="pl-3"><span className="text-purple-300">"invoice_no"</span>: <span className="text-purple-">"INV-2024-8841"</span>,</div>
+            <div className="pl-3"><span className="text-purple-300">"tax_verified"</span>: <span className="text-purple-">true</span>,</div>
+            <div className="pl-3"><span className="text-purple-300">"total_inr"</span>: <span className="text-purple-">148200.00</span>,</div>
             <div className="pl-3"><span className="text-purple-300">"tx_hash"</span>: <span className="text-white/60">"0x9f4a18e2bc771"</span></div>
             <div className="text-white/40">{"}"}</div>
           </div>
 
           <div className="pt-1.5 border-t border-white/5 flex items-center justify-between text-[9px]">
             <span className="text-white/50">CUSTOM RULE ENGINE APPLIED</span>
-            <span className="text-emerald-400 font-bold flex items-center gap-1">
+            <span className="text-purple- font-bold flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3" />
               <span>DATABASE WAL WRITTEN</span>
             </span>
@@ -383,7 +383,7 @@ const EmailPDFConsole: React.FC<{ number: string; title: string }> = ({ number }
 
       {/* Footer */}
       <div className="flex items-center justify-between text-[9px] text-white/40 border-t border-white/10 pt-2">
-        <span className="text-emerald-400 font-bold">{number} // IMAP INBOX MONITOR → ATTACHMENT OCR → REGEX PARSER → SQL</span>
+        <span className="text-purple- font-bold">{number} // IMAP INBOX MONITOR → ATTACHMENT OCR → REGEX PARSER → SQL</span>
         <span className="hidden sm:inline">10,000+ INVOICES PROCESSED AUTOMATICALLY</span>
       </div>
     </div>
@@ -400,9 +400,9 @@ const MulikaStoreConsole: React.FC<{ number: string; title: string }> = ({ numbe
       <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
           </div>
           <span className="text-white/30 text-xs ml-1">/</span>
           <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">
@@ -411,8 +411,8 @@ const MulikaStoreConsole: React.FC<{ number: string; title: string }> = ({ numbe
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-          <span className="text-[9px] sm:text-[10px] text-amber-400 font-bold tracking-widest">
+          <span className="w-1.5 h-1.5 rounded-full bg-purple-" />
+          <span className="text-[9px] sm:text-[10px] text-purple- font-bold tracking-widest">
             WOOCOMMERCE + RAZORPAY
           </span>
         </div>
@@ -424,10 +424,10 @@ const MulikaStoreConsole: React.FC<{ number: string; title: string }> = ({ numbe
         <div className="md:col-span-5 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between space-y-2">
           <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1">
             <span className="flex items-center gap-1.5">
-              <ShoppingCart className="w-3 h-3 text-amber-400" />
+              <ShoppingCart className="w-3 h-3 text-purple-" />
               <span>CART & CHECKOUT FUNNEL</span>
             </span>
-            <span className="text-amber-400">P99: 58MS</span>
+            <span className="text-purple-">P99: 58MS</span>
           </div>
 
           <div className="space-y-1.5">
@@ -437,11 +437,11 @@ const MulikaStoreConsole: React.FC<{ number: string; title: string }> = ({ numbe
             </div>
             <div className="flex items-center justify-between p-1.5 rounded bg-white/[0.03] border border-white/5 text-[9px]">
               <span className="text-white/50">2. CART SESSION CACHE</span>
-              <span className="text-amber-300 font-bold">REDIS IN-MEMORY</span>
+              <span className="text-purple- font-bold">REDIS IN-MEMORY</span>
             </div>
-            <div className="flex items-center justify-between p-1.5 rounded bg-amber-950/20 border border-amber-500/40 text-[9px]">
-              <span className="text-amber-400 font-bold">3. RAZORPAY WEBHOOK</span>
-              <span className="text-amber-300 font-bold">TLS 1.3 SIGNED</span>
+            <div className="flex items-center justify-between p-1.5 rounded bg-purple-950/20 border border-purple-/40 text-[9px]">
+              <span className="text-purple- font-bold">3. RAZORPAY WEBHOOK</span>
+              <span className="text-purple- font-bold">TLS 1.3 SIGNED</span>
             </div>
           </div>
 
@@ -455,22 +455,22 @@ const MulikaStoreConsole: React.FC<{ number: string; title: string }> = ({ numbe
         <div className="md:col-span-7 rounded-xl border border-white/10 bg-black/40 p-3 flex flex-col justify-between space-y-2">
           <div className="flex items-center justify-between text-[9px] text-white/50 border-b border-white/5 pb-1.5">
             <span className="flex items-center gap-1.5">
-              <Activity className="w-3 h-3 text-amber-400" />
+              <Activity className="w-3 h-3 text-purple-" />
               <span>LIVE TRANSACTION TELEMETRY</span>
             </span>
-            <span className="text-emerald-400 font-bold">200 OK</span>
+            <span className="text-purple- font-bold">200 OK</span>
           </div>
 
           <div className="space-y-1 text-[9px] sm:text-[10px] font-mono text-white/70">
             <div className="flex items-center gap-1.5 text-white/40">
               <span>[19:42:01]</span>
-              <span className="text-emerald-400 font-bold">[200 OK]</span>
+              <span className="text-purple- font-bold">[200 OK]</span>
               <span className="text-white/90">Order #8921 captured · ₹4,299 · pay_Nq8812</span>
             </div>
             <div className="flex items-center gap-1.5 text-white/40">
               <span>[19:42:02]</span>
-              <span className="text-emerald-400 font-bold">[200 OK]</span>
-              <span className="text-amber-300">Inventory decremented SKU-MUL-902 (Stock: 48)</span>
+              <span className="text-purple- font-bold">[200 OK]</span>
+              <span className="text-purple-">Inventory decremented SKU-MUL-902 (Stock: 48)</span>
             </div>
             <div className="flex items-center gap-1.5 text-white/40">
               <span>[19:42:03]</span>
@@ -481,14 +481,14 @@ const MulikaStoreConsole: React.FC<{ number: string; title: string }> = ({ numbe
 
           <div className="pt-1.5 border-t border-white/5 flex items-center justify-between text-[9px]">
             <span className="text-white/50">MOBILE-FIRST OPTIMIZATION</span>
-            <span className="text-emerald-400 font-bold">ZERO TRANSACTION DROPS</span>
+            <span className="text-purple- font-bold">ZERO TRANSACTION DROPS</span>
           </div>
         </div>
       </div>
 
       {/* Footer */}
       <div className="flex items-center justify-between text-[9px] text-white/40 border-t border-white/10 pt-2">
-        <span className="text-amber-400 font-bold">{number} // REACT FRONTEND → CODEIGNITER REST → MYSQL → RAZORPAY</span>
+        <span className="text-purple- font-bold">{number} // REACT FRONTEND → CODEIGNITER REST → MYSQL → RAZORPAY</span>
         <span className="hidden sm:inline">HIGH-CONVERSION MOBILE STOREFRONT</span>
       </div>
     </div>
@@ -505,7 +505,7 @@ const HighnessConsole: React.FC<{ number: string; title: string }> = ({ number, 
     title={title} 
     route="highness.enterprise/admin/inventory"
     badge="ADMIN MANAGEMENT DASHBOARD"
-    accentColor="#3b82f6"
+    accentColor='#a855f7'
     lines={[
       "[INIT] Enterprise Administrative Dashboard loaded in 42ms",
       "[INVENTORY] 1,420 SKU catalog synchronized with supplier ERP",
@@ -522,7 +522,7 @@ const StoneRidgeConsole: React.FC<{ number: string; title: string }> = ({ number
     title={title} 
     route="stoneridge.wellness/booking/dispatch"
     badge="ONLINE APPOINTMENT ENGINE"
-    accentColor="#14b8a6"
+    accentColor='#a855f7'
     lines={[
       "[SCHEDULE] Real-time calendar availability matrix queried",
       "[BOOKING] Appointment confirmed for client session ID: SR-9410",
@@ -539,7 +539,7 @@ const MIPLConsole: React.FC<{ number: string; title: string }> = ({ number, titl
     title={title} 
     route="wordpress.org/plugins/mipl-store-locator"
     badge="WORDPRESS PLUGIN & MAPS API"
-    accentColor="#ef4444"
+    accentColor='#a855f7'
     lines={[
       "[GEOCODE] User coordinates resolved via HTML5 Geolocation",
       "[HAVERSINE] Mathematical distance calculation executed across 250+ stores",
@@ -556,7 +556,7 @@ const AUSkincareConsole: React.FC<{ number: string; title: string }> = ({ number
     title={title} 
     route="auskincare.co.in/performance/audit"
     badge="CORE WEB VITALS & SEO"
-    accentColor="#eab308"
+    accentColor='#a855f7'
     lines={[
       "[LIGHTHOUSE] Mobile performance score benchmarked at 98/100",
       "[SEO] Technical Schema.org markup parsed by Googlebot with zero errors",
@@ -573,7 +573,7 @@ const PDFSecurityConsole: React.FC<{ number: string; title: string }> = ({ numbe
     title={title} 
     route="security.internal/redact/enclave"
     badge="PII REDACTION & AUDIT"
-    accentColor="#d946ef"
+    accentColor='#a855f7'
     lines={[
       "[ENCLAVE] PyMuPDF security scanner initialized in secure runtime",
       "[REGEX] 14 sensitive Aadhaar / PAN numbers identified and redacted",
@@ -590,7 +590,7 @@ const PDFSplitterConsole: React.FC<{ number: string; title: string }> = ({ numbe
     title={title} 
     route="tools.local/pdf-batch-splitter"
     badge="PYTHON DESKTOP UTILITY"
-    accentColor="#6366f1"
+    accentColor='#a855f7'
     lines={[
       "[BATCH] Ingested 500-page bundled document archive",
       "[DECONSTRUCT] Extracted single-page records via custom regex filename matching",
@@ -607,7 +607,7 @@ const ScorecardConsole: React.FC<{ number: string; title: string }> = ({ number,
     title={title} 
     route="analytics.internal/scorecard/metrics"
     badge="REAL-TIME METRICS MATRIX"
-    accentColor="#0ea5e9"
+    accentColor='#a855f7'
     lines={[
       "[ANALYTICS] Ingested 50,000 raw performance event logs",
       "[ALGORITHM] Real-time team ranking algorithm calculated without lag",
@@ -624,7 +624,7 @@ const EcommerceStoreConsole: React.FC<{ number: string; title: string }> = ({ nu
     title={title} 
     route="store-engine.internal/gateway/ledger"
     badge="TRANSACTIONAL STORE ENGINE"
-    accentColor="#10b981"
+    accentColor='#a855f7'
     lines={[
       "[INVENTORY] Automated multi-channel stock sync executed",
       "[PAYMENT] Razorpay token verified with zero-trust cryptographic signature",
@@ -641,7 +641,7 @@ const WeatherConsole: React.FC<{ number: string; title: string }> = ({ number, t
     title={title} 
     route="weather.mayur.dev/api/telemetry"
     badge="OPENWEATHER METEOROLOGY"
-    accentColor="#38bdf8"
+    accentColor='#a855f7'
     lines={[
       "[REST API] OpenWeather worldwide atmospheric endpoints queried in 32ms",
       "[GEO CACHE] Cached local forecasts in browser localStorage for offline use",
@@ -658,7 +658,7 @@ const SiddhivinayakConsole: React.FC<{ number: string; title: string }> = ({ num
     title={title} 
     route="siddhivinayakpushpaknagar.com/projects"
     badge="REAL ESTATE PLATFORM"
-    accentColor="#f59e0b"
+    accentColor='#a855f7'
     lines={[
       "[SHOWCASE] Pushpak Nagar residential towers & floor plans indexed",
       "[LEAD SYNC] Instant buyer inquiry routed to sales CRM webhook",
@@ -675,7 +675,7 @@ const TheHighnessConsole: React.FC<{ number: string; title: string }> = ({ numbe
     title={title} 
     route="thehighness.in/wakad-residences"
     badge="LUXURY RESIDENCES"
-    accentColor="#a855f7"
+    accentColor='#a855f7'
     lines={[
       "[PORTAL] 3 & 4 BHK Binary Infrastructure residences showcase",
       "[AMENITIES] Interactive location map & floor-plan viewport active",
@@ -692,7 +692,7 @@ const InfiniJagtapConsole: React.FC<{ number: string; title: string }> = ({ numb
     title={title} 
     route="infini-jagtapcity.com/masterplan"
     badge="TOWNSHIP PORTAL"
-    accentColor="#10b981"
+    accentColor='#a855f7'
     lines={[
       "[TOWNSHIP] Masterplan & residential cluster views rendered",
       "[INQUIRY] Mobile-first lead capture & brochure download active",
@@ -709,7 +709,7 @@ const GenericConsole: React.FC<{ number: string; title: string }> = ({ number, t
     title={title} 
     route="architecture.mayur.dev/system"
     badge="SYSTEM ARCHITECTURE"
-    accentColor="#8b5cf6"
+    accentColor='#a855f7'
     lines={[
       "[INIT] Production backend microservice pipeline initialized",
       "[DATABASE] Connection pool established with sub-millisecond query execution",
@@ -735,9 +735,9 @@ const GenericProjectConsole: React.FC<{
     <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
       <div className="flex items-center gap-2">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]/80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
         </div>
         <span className="text-white/30 text-xs ml-1">/</span>
         <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">

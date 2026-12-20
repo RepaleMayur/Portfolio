@@ -79,8 +79,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onViewAllProje
                     : 'border-white/10 bg-white/[0.02] text-white/50 hover:text-white/80'
                 }`}
               >
-                <Cpu className="w-3 h-3 text-sky-400" />
-                <span>AI & AUTOMATION ({aiCount})</span>
+                <Cpu className="w-3 h-3 text-purple-400" />
+                <span>AI &amp; AUTOMATION ({aiCount})</span>
               </button>
             </div>
           </div>
