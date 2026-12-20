@@ -51,7 +51,7 @@ export const PERSONAL_INFO = {
   twitter: 'https://x.com/mayurrepale',
   stats: [
     { label: 'Years Experience', value: '4+' },
-    { label: 'Total Projects Shipped', value: '13' },
+    { label: 'Total Projects Shipped', value: '16' },
     { label: 'Tech Debt Cut', value: '30%' },
     { label: 'API Latency Reduced', value: '20%' },
   ]
@@ -104,7 +104,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     techStack: ['FASTAPI', 'REACT.JS', 'POSTGRESQL', 'DOCKER'],
     description: 'Enterprise interview management system streamlining multi-stage candidate evaluations, panel scheduling, and automated scoring workflows.',
-    linkUrl: 'https://github.com/RepaleMayur',
+    linkUrl: 'https://hrms.realtoerp.com/',
     image: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1400&auto=format&fit=crop',
     layout: 'left',
     featured: true
@@ -335,6 +335,63 @@ export const CASE_STUDIES: CaseStudy[] = [
     linkUrl: 'https://repalemayur.github.io/Weather-app/',
     image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1400&auto=format&fit=crop',
     layout: 'left',
+    featured: false
+  },
+  {
+    id: 'siddhivinayak-builders',
+    number: '14',
+    title: 'SIDDHIVINAYAK BUILDERS',
+    subtitle: 'PUSHPAK NAGAR REAL ESTATE PLATFORM',
+    category: 'Real Estate / Full Stack / Lead Engine',
+    filterCategory: 'FULL-STACK / BACKEND',
+    built: [
+      'Project Showcase & Floor Plan Explorer',
+      'Lead Capture & CRM Inquiry Routing',
+      'SEO-Optimized Responsive Architecture'
+    ],
+    techStack: ['REACT.JS', 'TAILWIND CSS', 'JAVASCRIPT', 'REST APIS'],
+    description: 'Production real estate showcase and lead-generation platform for Siddhivinayak Builders & Developers in Pushpak Nagar, Navi Mumbai.',
+    linkUrl: 'https://siddhivinayakpushpaknagar.com/',
+    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400&auto=format&fit=crop',
+    layout: 'right',
+    featured: false
+  },
+  {
+    id: 'the-highness',
+    number: '15',
+    title: 'THE HIGHNESS',
+    subtitle: 'LUXURY RESIDENCES · BINARY INFRASTRUCTURE',
+    category: 'Real Estate / Luxury Web / Lead Engine',
+    filterCategory: 'FULL-STACK / BACKEND',
+    built: [
+      'Luxury 3 & 4 BHK Project Showcase',
+      'Interactive Amenities & Location Map',
+      'High-Conversion Inquiry Funnel'
+    ],
+    techStack: ['REACT.JS', 'TAILWIND CSS', 'JAVASCRIPT', 'SEO ENGINE'],
+    description: 'High-craft luxury residential web platform for The Highness by Binary Infrastructure in Wakad, engineered for fast load speed and direct buyer inquiries.',
+    linkUrl: 'https://thehighness.in/',
+    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1400&auto=format&fit=crop',
+    layout: 'left',
+    featured: false
+  },
+  {
+    id: 'infini-jagtap-city',
+    number: '16',
+    title: 'INFINI JAGTAP CITY',
+    subtitle: 'TOWNSHIP PORTAL & PROJECT SHOWCASE',
+    category: 'Real Estate / Web Platform',
+    filterCategory: 'FULL-STACK / BACKEND',
+    built: [
+      'Township Masterplan & Unit Presentation',
+      'Mobile-First Inquiry & Brochure Flow',
+      'Performance & Core Web Vitals Tuning'
+    ],
+    techStack: ['HTML5 / CSS3', 'JAVASCRIPT', 'TAILWIND CSS', 'REST APIS'],
+    description: 'Responsive residential township web platform for Infini Jagtap City, delivering interactive project highlights, gallery views, and streamlined inquiry capture.',
+    linkUrl: 'https://www.infini-jagtapcity.com/',
+    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1400&auto=format&fit=crop',
+    layout: 'right',
     featured: false
   }
 ];

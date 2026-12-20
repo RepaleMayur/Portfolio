@@ -69,6 +69,12 @@ function renderConsole(id: string, number: string, title: string) {
       return <EcommerceStoreConsole number={number} title={title} />;
     case 'weather-dashboard':
       return <WeatherConsole number={number} title={title} />;
+    case 'siddhivinayak-builders':
+      return <SiddhivinayakConsole number={number} title={title} />;
+    case 'the-highness':
+      return <TheHighnessConsole number={number} title={title} />;
+    case 'infini-jagtap-city':
+      return <InfiniJagtapConsole number={number} title={title} />;
     default:
       return <GenericConsole number={number} title={title} />;
   }
@@ -99,7 +105,7 @@ const RRIMSConsole: React.FC<{ number: string; title: string }> = ({ number }) =
           </div>
           <span className="text-white/30 text-xs ml-1">/</span>
           <span className="text-[10px] sm:text-xs text-white/70 font-bold uppercase tracking-wider">
-            rrims.orchestrator.internal/v1/interview-stream
+            hrms.realtoerp.com/v1/interview-stream
           </span>
         </div>
 
@@ -643,6 +649,57 @@ const WeatherConsole: React.FC<{ number: string; title: string }> = ({ number, t
     ]}
     statLabel="QUERY LATENCY"
     statVal="32MS API RESPONSE"
+  />
+);
+
+const SiddhivinayakConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="siddhivinayakpushpaknagar.com/projects"
+    badge="REAL ESTATE PLATFORM"
+    accentColor="#f59e0b"
+    lines={[
+      "[SHOWCASE] Pushpak Nagar residential towers & floor plans indexed",
+      "[LEAD SYNC] Instant buyer inquiry routed to sales CRM webhook",
+      "[VITALS] Responsive layout & SEO metadata verified in production"
+    ]}
+    statLabel="DEPLOYMENT"
+    statVal="LIVE IN PRODUCTION"
+  />
+);
+
+const TheHighnessConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="thehighness.in/wakad-residences"
+    badge="LUXURY RESIDENCES"
+    accentColor="#a855f7"
+    lines={[
+      "[PORTAL] 3 & 4 BHK Binary Infrastructure residences showcase",
+      "[AMENITIES] Interactive location map & floor-plan viewport active",
+      "[CONVERSION] Direct brochure & site-visit lead funnel live"
+    ]}
+    statLabel="STATUS"
+    statVal="LIVE PRODUCTION"
+  />
+);
+
+const InfiniJagtapConsole: React.FC<{ number: string; title: string }> = ({ number, title }) => (
+  <GenericProjectConsole 
+    number={number} 
+    title={title} 
+    route="infini-jagtapcity.com/masterplan"
+    badge="TOWNSHIP PORTAL"
+    accentColor="#10b981"
+    lines={[
+      "[TOWNSHIP] Masterplan & residential cluster views rendered",
+      "[INQUIRY] Mobile-first lead capture & brochure download active",
+      "[PERF] Optimized asset delivery & responsive viewport scaling"
+    ]}
+    statLabel="UPTIME"
+    statVal="LIVE PRODUCTION"
   />
 );
 

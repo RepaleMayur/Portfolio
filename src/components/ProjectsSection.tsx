@@ -202,7 +202,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onViewAllProje
               className="inline-flex items-center gap-3 font-mono text-xs sm:text-sm uppercase tracking-widest text-white hover:text-purple-300 px-8 sm:px-12 py-4 rounded-full border border-white/20 hover:border-purple-500/50 bg-white/5 hover:bg-purple-950/30 transition-all duration-300 shadow-xl hover:scale-[1.02] cursor-pointer active:scale-95"
             >
               <Terminal className="w-4 h-4 text-purple-400" />
-              <span className="font-bold">VIEW ALL 13 PROJECTS ↗</span>
+              <span className="font-bold">VIEW ALL 16 PROJECTS ↗</span>
             </button>
           </div>
         </FadeIn>

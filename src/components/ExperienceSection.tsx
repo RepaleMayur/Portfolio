@@ -128,7 +128,7 @@ export const ExperienceSection: React.FC = () => {
 
             <div>
               <span className="font-black text-4xl sm:text-6xl md:text-7xl text-[#0C0C0C] tracking-tighter block leading-none">
-                13
+                16
               </span>
               <span className="font-mono text-xs text-black/60 uppercase tracking-widest block mt-2 font-bold">
                 PROJECTS SHIPPED
