@@ -22,6 +22,7 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
       anchors: true,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.5,
+      respectReducedMotion: false,
     });
 
     // Expose lenis globally for programmatic navigation

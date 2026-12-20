@@ -28,8 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
       lenis?: { scrollTo: (target: unknown, opts?: unknown) => void; resize?: () => void };
     }).lenis;
 
-    const smoothEaseInOut = (t: number) =>
-      t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+    const smoothEase = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
 
     if (id === 'hero' || id === 'top') {
       const distance = Math.abs(window.scrollY);
@@ -39,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
 
       if (lenis) {
         lenis.resize?.();
-        lenis.scrollTo(0, { duration, easing: smoothEaseInOut });
+        lenis.scrollTo(0, { duration, easing: smoothEase, force: true });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -56,7 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
 
       if (lenis) {
         lenis.resize?.();
-        lenis.scrollTo(element, { duration, offset, easing: smoothEaseInOut });
+        lenis.scrollTo(element, { duration, offset, easing: smoothEase, force: true });
       } else {
         window.scrollTo({ top: targetY, behavior: 'smooth' });
       }
