@@ -66,10 +66,18 @@ export const HeroSection: React.FC = () => {
         {/* Minimal Scroll Indicator */}
         <button
           onClick={() => {
-            const lenis = (window as unknown as { lenis?: { scrollTo: (target: unknown, opts?: unknown) => void } }).lenis;
+            const lenis = (window as unknown as {
+              lenis?: { scrollTo: (target: unknown, opts?: unknown) => void; resize?: () => void };
+            }).lenis;
             const target = document.getElementById('about');
             if (lenis && target) {
-              lenis.scrollTo(target, { duration: 1.2, offset: -20 });
+              lenis.resize?.();
+              lenis.scrollTo(target, {
+                duration: 1.35,
+                offset: -20,
+                easing: (t: number) =>
+                  t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2,
+              });
             } else {
               target?.scrollIntoView({ behavior: 'smooth' });
             }

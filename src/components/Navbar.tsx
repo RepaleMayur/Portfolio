@@ -22,24 +22,42 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
 
   const scrollToSection = (id: string) => {
     const isMobile = typeof window !== 'undefined' && (window.innerWidth < 768 || 'ontouchstart' in window);
-    const duration = isMobile ? 0.6 : 0.9;
     const offset = isMobile ? -60 : -70;
 
-    const lenis = (window as unknown as { lenis?: { scrollTo: (target: unknown, opts?: unknown) => void } }).lenis;
+    const lenis = (window as unknown as {
+      lenis?: { scrollTo: (target: unknown, opts?: unknown) => void; resize?: () => void };
+    }).lenis;
+
+    const smoothEaseInOut = (t: number) =>
+      t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+
     if (id === 'hero' || id === 'top') {
+      const distance = Math.abs(window.scrollY);
+      const duration = isMobile
+        ? Math.min(1.4, Math.max(0.85, distance / 2200))
+        : Math.min(1.9, Math.max(1.05, distance / 1800));
+
       if (lenis) {
-        lenis.scrollTo(0, { duration });
+        lenis.resize?.();
+        lenis.scrollTo(0, { duration, easing: smoothEaseInOut });
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       return;
     }
+
     const element = document.getElementById(id);
     if (element) {
+      const targetY = element.getBoundingClientRect().top + window.pageYOffset + offset;
+      const distance = Math.abs(targetY - window.scrollY);
+      const duration = isMobile
+        ? Math.min(1.4, Math.max(0.85, distance / 2200))
+        : Math.min(1.9, Math.max(1.05, distance / 1800));
+
       if (lenis) {
-        lenis.scrollTo(element, { duration, offset });
+        lenis.resize?.();
+        lenis.scrollTo(element, { duration, offset, easing: smoothEaseInOut });
       } else {
-        const targetY = element.getBoundingClientRect().top + window.pageYOffset + offset;
         window.scrollTo({ top: targetY, behavior: 'smooth' });
       }
     }
