@@ -1,14 +1,15 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import type Lenis from 'lenis';
 import { FadeIn } from './FadeIn';
 import { ArrowUpRight } from 'lucide-react';
 
 const QUESTIONS = [
-  'HAVE A PROJECT?',
-  'NEED A FAST API?',
-  'NEED AI SYSTEMS?',
-  'NEED FULL STACK?',
-  'NEED CLEAN CODE?',
+  'HAVE A PROJECT IN MIND?',
+  'NEED A SCALABLE API?',
+  'NEED PRODUCTION AI?',
+  'NEED REAL-TIME SYSTEMS?',
+  'NEED CLEAN ARCHITECTURE?',
 ];
 
 export const ContactSection: React.FC = () => {
@@ -220,12 +221,12 @@ export const ContactSection: React.FC = () => {
 
     const getTileSize = () => {
       return Math.min(
-        isMobile ? Math.min(0.20 * width, 78) : Math.min(Math.max(0.088 * width, 96), 146),
-        0.15 * height
+        isMobile ? Math.min(0.22 * width, 88) : Math.min(Math.max(0.088 * width, 96), 146),
+        0.16 * height
       );
     };
 
-    const getPivotY = () => -height * (isMobile ? 1.25 : 1.15);
+    const getPivotY = () => -height * (isMobile ? 1.85 : 1.15);
 
     const measureTextBounds = (): { l: number; r: number; t: number; b: number } => {
       const rect = container.getBoundingClientRect();
@@ -259,19 +260,18 @@ export const ContactSection: React.FC = () => {
 
       if (!textBounds) {
         let shrink = 1;
-        const minShrink = isMobile ? 0.78 : 0.5;
         container.style.setProperty('--pd-shrink', '1');
         for (let iter = 0; iter < 8; iter++) {
           const measured = measureTextBounds();
           const tSize = getTileSize();
           const pY = getPivotY();
           const len = measured.b + 1.05 * tSize - pY;
-          const clearancePad = isMobile ? 10 : 38;
+          const clearancePad = isMobile ? 20 : 38;
           const angleNeeded = Math.atan(
             (Math.max(width / 2 - measured.l, measured.r - width / 2) + clearancePad) /
               (measured.t - pY)
           );
-          const angleLimit = Math.asin(Math.min(0.98, (width / 2 - tSize * (isMobile ? 0.8 : 0.7)) / len));
+          const angleLimit = Math.asin(Math.min(0.98, (width / 2 - tSize * (isMobile ? 0.5 : 0.7)) / len));
           const footTop = height - (isMobile ? 64 : 74);
           const bottomEdge = measured.b + 1.55 * tSize;
 
@@ -280,12 +280,12 @@ export const ContactSection: React.FC = () => {
           const scaleX = angleNeeded > angleLimit ? Math.tan(angleLimit) / Math.tan(angleNeeded) : 1;
           const scaleY =
             bottomEdge > footTop
-              ? Math.max(minShrink, (footTop - 1.55 * tSize - measured.t) / Math.max(1, measured.b - measured.t))
+              ? Math.max(0.35, (footTop - 1.55 * tSize - measured.t) / Math.max(1, measured.b - measured.t))
               : 1;
 
-          shrink = Math.max(minShrink, shrink * Math.max(0.6, Math.min(scaleX, scaleY)) * 0.98);
+          shrink = Math.max(0.35, shrink * Math.max(0.6, Math.min(scaleX, scaleY)) * 0.98);
           container.style.setProperty('--pd-shrink', String(shrink));
-          if (shrink <= minShrink) {
+          if (shrink <= 0.35) {
             measureTextBounds();
             break;
           }
@@ -296,14 +296,14 @@ export const ContactSection: React.FC = () => {
       pivot = { x: width / 2, y: getPivotY() };
 
       const targetLen = bounds.b + 1.05 * tileSize - pivot.y;
-      const clearancePad = isMobile ? 10 : 38;
+      const clearancePad = isMobile ? 20 : 38;
       let targetAngle = Math.atan(
         (Math.max(width / 2 - bounds.l, bounds.r - width / 2) + clearancePad) /
           (bounds.t - pivot.y)
       );
       targetAngle = Math.min(
         targetAngle,
-        Math.asin(Math.min(0.98, (width / 2 - tileSize * (isMobile ? 0.8 : 0.65)) / targetLen))
+        Math.asin(Math.min(0.98, (width / 2 - tileSize * (isMobile ? 0.45 : 0.65)) / targetLen))
       );
 
       cordLength = snap || !cordLength ? targetLen : cordLength + (targetLen - cordLength) * 0.15;
@@ -371,29 +371,36 @@ export const ContactSection: React.FC = () => {
         : 'polygon(0 0,0 0,0 0)';
     };
 
-    // 6. Physics & Interactive Pointer Dragging
-    let currentAngle = 0;
+    // 6. Physics & Interactive Pointer Dragging (Lenis-coupled + sub-stepped exponential smoothing)
+    let phase = 0;
+    let displacement = 0;
     let springVel = 0;
+    let currentAngle = 0;
+    let smoothedAngle = 0;
     let angularVel = 0;
+    let smoothedVel = 0;
     let prevSign = 1;
     let questionIdx = 0;
-    let isSwinging = false;
-    let isSettling = false;
     let dragState: { theta: number } | null = null;
     let dragHistory: { t: number; a: number }[] = [];
 
-    const onPointerDown = (e: PointerEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      dragState = { theta: currentAngle };
-      isSwinging = true;
-      isSettling = false;
-      dragHistory = [];
-      try {
-        grabEl.setPointerCapture(e.pointerId);
-      } catch {
-        // Ignore if pointer capture is unsupported in emulated touch environments
+    // Frame-rate independent exponential damp (same interpolation model used by Lenis)
+    const damp = (current: number, target: number, lambda: number, dt: number) =>
+      current + (target - current) * (1 - Math.exp(-lambda * dt));
+
+    // Couple Lenis scroll velocity into pendulum inertia for extra-smooth transitions
+    const lenis = (window as unknown as { lenis?: Lenis }).lenis;
+    const onLenisScroll = ({ velocity }: { velocity: number }) => {
+      if (!dragState && isVisible && !prefersReducedMotion) {
+        springVel = Math.max(-6, Math.min(6, springVel + velocity * 0.0022));
       }
+    };
+    lenis?.on('scroll', onLenisScroll);
+
+    const onPointerDown = (e: PointerEvent) => {
+      dragState = { theta: smoothedAngle };
+      dragHistory = [];
+      grabEl.setPointerCapture(e.pointerId);
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -401,7 +408,7 @@ export const ContactSection: React.FC = () => {
       const rect = container.getBoundingClientRect();
       const px = e.clientX - rect.left;
       const py = e.clientY - rect.top;
-      dragState.theta = Math.max(-1.2, Math.min(1.2, Math.atan2(px - pivot.x, py - pivot.y)));
+      dragState.theta = Math.atan2(px - pivot.x, py - pivot.y);
       dragHistory.push({ t: performance.now(), a: dragState.theta });
       if (dragHistory.length > 6) dragHistory.shift();
     };
@@ -414,23 +421,13 @@ export const ContactSection: React.FC = () => {
             Math.max(0.016, (dragHistory[dragHistory.length - 1].t - dragHistory[0].t) / 1000)
           : 0;
       dragState = null;
-      if (prefersReducedMotion) {
-        isSwinging = false;
-        isSettling = true;
-        springVel = 0;
-      } else {
-        // Ensure a gentle minimum push if the user dragged and let go softly
-        const clamped = Math.max(-9.5, Math.min(9.5, releaseVel));
-        springVel = Math.abs(clamped) < 0.6 && Math.abs(currentAngle) < 0.15 ? -2.4 : clamped;
-        isSwinging = true;
-        isSettling = false;
-      }
+      springVel = Math.max(-9.5, Math.min(9.5, releaseVel));
     };
 
     grabEl.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointercancel', onPointerUp);
+    grabEl.addEventListener('pointermove', onPointerMove);
+    grabEl.addEventListener('pointerup', onPointerUp);
+    grabEl.addEventListener('pointercancel', onPointerUp);
 
     // 7. Render & Physics Loop
     let isVisible = true;
@@ -456,49 +453,41 @@ export const ContactSection: React.FC = () => {
 
       updateLayout(false);
 
-      const prevAngle = currentAngle;
+      // Smooth harmonic oscillation with natural readable dwell at swing extremes (~4.4s period)
+      phase += (2 * Math.PI * dt) / 4.4;
+      const shapedWave = Math.tanh(1.65 * Math.sin(phase)) / Math.tanh(1.65);
+      const baseAngle = prefersReducedMotion ? 0 : maxAngle * shapedWave;
 
+      // 4x sub-stepped damped spring solver for deterministic, zero-jitter physics
       if (dragState) {
-        currentAngle = dragState.theta;
+        displacement = dragState.theta - baseAngle;
         springVel = 0;
-      } else if (isSwinging) {
-        // Symmetric gravity pendulum around 0 so grab & release swings 2-3 times across all messages
-        springVel += (-9.0 * currentAngle - 0.45 * springVel) * dt;
-        currentAngle += springVel * dt;
-
-        // Once swing energy decays after ~2-3 oscillations, smoothly settle to rest at 0 (middle)
-        const energy = 0.5 * springVel * springVel + 4.5 * currentAngle * currentAngle;
-        if (energy < 0.05) {
-          isSwinging = false;
-          isSettling = true;
-        }
-      } else if (isSettling) {
-        const diff = 0 - currentAngle;
-        currentAngle += diff * Math.min(1, 5.5 * dt);
-        springVel = 0;
-        if (Math.abs(diff) < 0.001) {
-          currentAngle = 0;
-          isSettling = false;
-        }
       } else {
-        // Stationary at rest in the middle (0)
-        currentAngle = 0;
-        springVel = 0;
+        const subSteps = 4;
+        const subDt = dt / subSteps;
+        for (let s = 0; s < subSteps; s++) {
+          springVel += (-10.5 * displacement - 0.36 * springVel) * subDt;
+          displacement += springVel * subDt;
+        }
       }
 
-      currentAngle = Math.max(-1.2, Math.min(1.2, currentAngle));
-      angularVel = (currentAngle - prevAngle) / Math.max(1e-4, dt);
+      const prevSmoothedAngle = smoothedAngle;
+      currentAngle = Math.max(-1.2, Math.min(1.2, baseAngle + displacement));
+      // Lenis-style exponential damping eliminates raw pointer & framerate jitter
+      smoothedAngle = damp(smoothedAngle, currentAngle, dragState ? 26 : 16, dt);
+      angularVel = (smoothedAngle - prevSmoothedAngle) / Math.max(1e-4, dt);
+      smoothedVel = damp(smoothedVel, angularVel, 14, dt);
 
       // Position & Aerodynamic 3D Banking
-      const bobX = pivot.x + Math.sin(currentAngle) * cordLength;
-      const bobY = pivot.y + Math.cos(currentAngle) * cordLength;
+      const bobX = pivot.x + Math.sin(smoothedAngle) * cordLength;
+      const bobY = pivot.y + Math.cos(smoothedAngle) * cordLength;
 
       tileGroup.position.set(bobX, -bobY, 0);
       tileGroup.scale.setScalar(tileSize);
       tileGroup.rotation.set(
-        0.1 + 0.03 * angularVel,
-        -(0.45 * currentAngle) + 0.08 * angularVel,
-        currentAngle
+        0.1 + 0.028 * smoothedVel,
+        -(0.45 * smoothedAngle) + 0.07 * smoothedVel,
+        smoothedAngle
       );
       tileGroup.updateMatrixWorld();
 
@@ -523,8 +512,8 @@ export const ContactSection: React.FC = () => {
       aWrap.style.clipPath = computeHalfPlaneClip(dirX, dirY, false);
 
       // Cycle question seamlessly at swing reversal peak
-      const velSign = Math.sign(angularVel);
-      if (velSign < 0 && prevSign > 0 && currentAngle > 0.55 * maxAngle && !dragState) {
+      const velSign = Math.sign(smoothedVel);
+      if (velSign < 0 && prevSign > 0 && smoothedAngle > 0.55 * maxAngle && !dragState) {
         questionIdx = (questionIdx + 1) % QUESTIONS.length;
         qSpan.textContent = QUESTIONS[questionIdx];
       }
@@ -533,17 +522,17 @@ export const ContactSection: React.FC = () => {
       // Update floor shadow & pointer grab box
       shadowEl.style.width = `${1.1 * tileSize}px`;
       shadowEl.style.height = `${1.1 * tileSize}px`;
-      shadowEl.style.transform = `translate(${bobX - 0.27 * tileSize}px, ${bobY - 0.13 * tileSize}px) rotate(${currentAngle}rad)`;
+      shadowEl.style.transform = `translate(${bobX - 0.27 * tileSize}px, ${bobY - 0.13 * tileSize}px) rotate(${smoothedAngle}rad)`;
 
-      grabEl.style.width = `${1.7 * tileSize}px`;
-      grabEl.style.height = `${1.7 * tileSize}px`;
-      grabEl.style.transform = `translate(${bobX - 0.85 * tileSize}px, ${bobY - 0.85 * tileSize}px)`;
+      grabEl.style.width = `${1.35 * tileSize}px`;
+      grabEl.style.height = `${1.35 * tileSize}px`;
+      grabEl.style.transform = `translate(${bobX - 0.675 * tileSize}px, ${bobY - 0.675 * tileSize}px)`;
 
       // Live physics telemetry readout (no React re-renders)
       if (telemetryEl) {
-        const deg = ((currentAngle * 180) / Math.PI).toFixed(1);
-        const signedDeg = currentAngle >= 0 ? `+${deg}` : deg;
-        telemetryEl.textContent = `θ: ${signedDeg}° · ω: ${angularVel.toFixed(2)} rad/s`;
+        const deg = ((smoothedAngle * 180) / Math.PI).toFixed(1);
+        const signedDeg = smoothedAngle >= 0 ? `+${deg}` : deg;
+        telemetryEl.textContent = `θ: ${signedDeg}° · ω: ${smoothedVel.toFixed(2)} rad/s`;
       }
 
       renderer.render(scene, camera);
@@ -558,13 +547,14 @@ export const ContactSection: React.FC = () => {
     return () => {
       isAlive = false;
       cancelAnimationFrame(rafId);
+      lenis?.off('scroll', onLenisScroll);
       intersectionObserver.disconnect();
       resizeObserver.disconnect();
       document.fonts?.removeEventListener?.('loadingdone', onFontsLoaded);
       grabEl.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
+      grabEl.removeEventListener('pointermove', onPointerMove);
+      grabEl.removeEventListener('pointerup', onPointerUp);
+      grabEl.removeEventListener('pointercancel', onPointerUp);
       tileGeo.dispose();
       tileMat.dispose();
       facePlaneGeo.dispose();
@@ -605,25 +595,25 @@ export const ContactSection: React.FC = () => {
         <div className="absolute inset-0 z-[2] pointer-events-none">
           <p
             ref={questionWrapperRef}
-            className="absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[14vh] sm:pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-[#A1A1AA] will-change-[clip-path]"
+            className="absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-[#A1A1AA] will-change-[clip-path]"
             style={{
-              fontSize: 'calc(clamp(54px, 14vw, 168px) * var(--pd-shrink, 1))',
+              fontSize: 'calc(clamp(48px, 10vw, 168px) * var(--pd-shrink, 1))',
             }}
           >
-            <span ref={questionTextRef} className="block max-w-[9ch] sm:max-w-[11ch]">
+            <span ref={questionTextRef} className="block max-w-[11ch]">
               {QUESTIONS[0]}
             </span>
           </p>
 
           <p
             ref={answerWrapperRef}
-            className="pd-a absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[14vh] sm:pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-white will-change-[clip-path]"
+            className="pd-a absolute inset-0 grid place-items-center text-center m-0 px-[6%] pb-[12vh] uppercase font-black tracking-[-0.04em] leading-[0.88] text-white will-change-[clip-path]"
             style={{
-              fontSize: 'calc(clamp(54px, 14vw, 168px) * var(--pd-shrink, 1))',
+              fontSize: 'calc(clamp(48px, 10vw, 168px) * var(--pd-shrink, 1))',
             }}
           >
-            <span ref={answerTextRef} className="block max-w-[8ch] sm:max-w-[10ch] text-white">
-              LET&apos;S <span className="text-[#EF53DE] whitespace-nowrap">TALK ↗</span>
+            <span ref={answerTextRef} className="block max-w-[10ch] text-white">
+              LET&apos;S <span className="text-[#EF53DE]">TALK ↗</span>
             </span>
           </p>
         </div>
@@ -673,7 +663,6 @@ export const ContactSection: React.FC = () => {
           ref={grabRef}
           aria-hidden="true"
           data-cursor="GRAB"
-          data-lenis-prevent
           className="absolute top-0 left-0 w-px h-px rounded-[30%] z-[6] cursor-grab active:cursor-grabbing touch-none"
         />
 
@@ -683,7 +672,7 @@ export const ContactSection: React.FC = () => {
             THREE.JS + SPRING SOLVER
           </span>
           <span className="text-white/65 font-bold">
-            DRAG &amp; RELEASE PENDULUM · CLICK TO EMAIL
+            GRAB &amp; FLICK THE PENDULUM · CLICK TO EMAIL
           </span>
           <span ref={telemetryRef} className="tabular-nums text-white/55 font-bold">
             θ: +0.0° · ω: 0.00 rad/s
